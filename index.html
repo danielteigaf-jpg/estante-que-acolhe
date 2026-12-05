@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2F6F5E">
+<meta name="description" content="Biblioteca Digital Comunitária — Projeto Geração que Acolhe, SENAC Votuporanga.">
+<title>Estante que Acolhe | Biblioteca Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#2F6F5E;--blue:#3B6E8C;--sand:#F8F6F1;--ink:#263632;--muted:#68766f;--line:#e8e6df}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;line-height:1.6}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.hero{color:white;padding:54px 0 66px;background:linear-gradient(120deg,#245648,#2F6F5E 58%,#3B6E8C);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff26;border-radius:50%;right:-100px;top:-190px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff08}
+.hero-inner{position:relative;z-index:1}.eyebrow{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:6px 12px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:Lora,Georgia,serif}h1{font-size:clamp(2.4rem,7vw,4.1rem);line-height:1.1;letter-spacing:-.04em;margin:18px 0 6px}
+.subtitle{margin:0;color:#ffffffd9;font-size:1.1rem}.welcome{font:600 clamp(1.15rem,3vw,1.55rem)/1.45 Lora,serif;border-left:3px solid #d9e8d9;padding-left:16px;margin:28px 0 0;max-width:620px}
+main{padding-bottom:55px}.intro{margin-top:-25px;background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px #26363212;padding:22px 24px;display:flex;gap:15px;align-items:flex-start}
+.intro-icon{flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#eaf2ed;color:var(--sage);font-size:1.35rem}
+.intro h2{font-size:1.15rem;margin:0 0 5px}.intro p{margin:0;color:var(--muted);font-size:.93rem}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:42px 0 17px}.section-head h2{font-size:clamp(1.55rem,4vw,2rem);margin:0}.section-head p{color:var(--muted);font-size:.9rem;margin:4px 0 0}.count{white-space:nowrap;color:var(--sage);font-size:.88rem;font-weight:700}
+.search{position:relative;margin-bottom:16px}.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#7a8982}.search input{width:100%;min-height:54px;padding:13px 16px 13px 45px;border:1px solid #dedfd8;border-radius:14px;background:white;font:inherit;outline:none}.search input:focus{border-color:var(--sage);box-shadow:0 0 0 3px #2f6f5e20}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.filter{flex:0 0 auto;border:1px solid #dfe4dd;border-radius:30px;background:#ffffffc9;color:#53645c;padding:9px 15px;font:600 .82rem "Plus Jakarta Sans",sans-serif;cursor:pointer}.filter.active{background:var(--sage);border-color:var(--sage);color:white}.filter:hover{border-color:var(--sage)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:18px;margin-top:13px}.card{overflow:hidden;display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #2636320b;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 30px #26363212}
+.cover-wrap{height:225px;padding:15px;background:#eeefe8}.cover-wrap img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}.fallback{height:100%;width:100%;border-radius:10px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:white;background:linear-gradient(145deg,var(--a,#2F6F5E),var(--b,#3B6E8C));box-shadow:inset 0 0 0 1px #ffffff33}.fallback span{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85}.fallback strong{font:600 1.25rem/1.25 Lora,serif;overflow-wrap:anywhere}.fallback small{font-size:.76rem;opacity:.9}
+.info{display:flex;flex:1;flex-direction:column;padding:17px}.tag{align-self:flex-start;padding:5px 9px;border-radius:30px;color:var(--blue);background:#edf3f6;font-size:.68rem;font-weight:700}.info h3{font-size:1.12rem;line-height:1.35;margin:12px 0 4px}.author{color:var(--muted);font-size:.83rem;margin:0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:18px}.actions a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px;border-radius:10px;text-decoration:none;text-align:center;font-size:.75rem;font-weight:700}.read{color:white;background:var(--sage)}.download{color:var(--sage);border:1px solid #cbdcd2;background:#f7faf7}
+.empty{display:none;margin-top:22px;padding:32px 20px;text-align:center;color:var(--muted);background:white;border:1px dashed #d7ddd6;border-radius:16px}.empty strong{display:block;color:var(--ink);font:600 1.15rem Lora,serif}
+footer{padding:28px 0 34px;color:#ffffffdf;background:#263f38;text-align:center}footer p{margin:0}.signature{font-size:.9rem;font-weight:700}.legal{max-width:800px;margin:11px auto 0!important;color:#ffffffa8;font-size:.72rem}
+@media(min-width:700px){.hero{padding:72px 0 82px}.intro{padding:25px 28px}.cover-wrap{height:245px}}@media(max-width:480px){.hero{padding:42px 0 56px}.intro{padding:18px;gap:12px}.intro-icon{flex-basis:38px;height:38px}.section-head{align-items:flex-start;flex-direction:column;margin-top:34px}.cover-wrap{height:205px}.grid{gap:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body>
+<header class="hero"><div class="wrap hero-inner"><span class="eyebrow">✦ Biblioteca digital comunitária</span><h1>Estante que Acolhe</h1><p class="subtitle">Um espaço de leitura, conhecimento e acolhimento.</p><p class="welcome">“Enquanto espera, permita-se viajar por uma história.”</p></div></header>
+<main class="wrap">
+<section class="intro"><div class="intro-icon" aria-hidden="true">♡</div><div><h2>Uma pausa que pode abrir novos mundos</h2><p>Este espaço é <strong>100% gratuito</strong> e foi criado para incentivar a leitura e tornar mais leve o tempo de espera no <strong>Pronto Atendimento Pozzobon, em Votuporanga/SP</strong>. Escolha uma obra, acomode-se e aproveite a leitura.</p></div></section>
+<section aria-labelledby="acervo-title"><div class="section-head"><div><h2 id="acervo-title">Encontre sua próxima leitura</h2><p>Clássicos para descobrir, revisitar e compartilhar.</p></div><div class="count" id="contador" aria-live="polite">0 obras disponíveis</div></div>
+<div class="search"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar por título ou autor..." aria-label="Buscar por título ou autor"></div>
+<nav class="filters" id="filtros" aria-label="Filtrar por categoria">
+<button class="filter active" data-categoria="Todos" aria-pressed="true">Todos</button>
+<button class="filter" data-categoria="Literatura Brasileira" aria-pressed="false">Literatura Brasileira</button>
+<button class="filter" data-categoria="Literatura Estrangeira" aria-pressed="false">Literatura Estrangeira</button>
+<button class="filter" data-categoria="Romance" aria-pressed="false">Romance</button>
+<button class="filter" data-categoria="Contos e Crônicas" aria-pressed="false">Contos e Crônicas</button>
+<button class="filter" data-categoria="Poesia" aria-pressed="false">Poesia</button>
+<button class="filter" data-categoria="Filosofia" aria-pressed="false">Filosofia</button>
+<button class="filter" data-categoria="História" aria-pressed="false">História</button>
+<button class="filter" data-categoria="Literatura Juvenil" aria-pressed="false">Literatura Juvenil</button>
+<button class="filter" data-categoria="Literatura Infantil" aria-pressed="false">Literatura Infantil</button>
+</nav><div class="grid" id="acervo" aria-live="polite"></div><div class="empty" id="sem-resultados"><strong>Nenhuma leitura encontrada por aqui.</strong>Que tal tentar outro título, autor ou categoria?</div></section>
+</main>
+<footer><div class="wrap"><p class="signature">Uma iniciativa do Projeto GERAÇÃO QUE ACOLHE – SENAC Votuporanga | Turma 24</p><p class="legal">As obras disponibilizadas devem estar em Domínio Público, conforme a Lei nº 9.610/98, ou possuir licença aberta. As edições devem ser obtidas e conferidas em repositórios oficiais (Portal Domínio Público, Wikisource e Project Gutenberg), observando também os direitos das traduções e edições utilizadas.</p></div></footer>
+<script>
+/*
+COMO CADASTRAR LIVROS:
+1) Envie o PDF para pdfs/ e, se houver, a imagem para capas/.
+2) Copie um objeto abaixo e cole dentro do array, separando por vírgula.
+3) Atualize titulo, autor, categoria, pdf e capa.
+4) Sem capa? Use capa: "" e o site cria uma capa editorial automaticamente.
+5) Confirme que a obra/edição pode ser distribuída legalmente no Brasil.
+*/
+const acervo = [
+{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",pdf:"pdfs/dom-casmurro.pdf",capa:"capas/dom-casmurro.jpg",cores:["#315b4b","#8aa18a"]},
+{titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",pdf:"pdfs/o-guarani.pdf",capa:"capas/o-guarani.jpg",cores:["#315c69","#9ab5ad"]},
+{titulo:"O Cortiço",autor:"Aluísio Azevedo",categoria:"Literatura Brasileira",pdf:"pdfs/o-cortico.pdf",capa:"capas/o-cortico.jpg",cores:["#7a5946","#c6a17e"]},
+{titulo:"Poesias",autor:"Olavo Bilac",categoria:"Poesia",pdf:"pdfs/poesias-olavo-bilac.pdf",capa:"capas/poesias-olavo-bilac.jpg",cores:["#6d536e","#b89bb3"]},
+{titulo:"Orgulho e Preconceito",autor:"Jane Austen",categoria:"Literatura Estrangeira",pdf:"pdfs/orgulho-e-preconceito.pdf",capa:"capas/orgulho-e-preconceito.jpg",cores:["#7b6651","#cbb99c"]},
+{titulo:"Alice no País das Maravilhas",autor:"Lewis Carroll",categoria:"Literatura Infantil",pdf:"pdfs/alice-no-pais-das-maravilhas.pdf",capa:"capas/alice-no-pais-das-maravilhas.jpg",cores:["#47756f","#b2c9ad"]},
+{titulo:"A Metamorfose",autor:"Franz Kafka",categoria:"Contos e Crônicas",pdf:"pdfs/a-metamorfose.pdf",capa:"capas/a-metamorfose.jpg",cores:["#4d5c70","#a2aebc"]},
+{titulo:"O Pequeno Príncipe",autor:"Antoine de Saint-Exupéry",categoria:"Literatura Juvenil",pdf:"pdfs/o-pequeno-principe.pdf",capa:"capas/o-pequeno-principe.jpg",cores:["#426b83","#d0b77d"]},
+{titulo:"O Alienista",autor:"Machado de Assis",categoria:"Filosofia",pdf:"pdfs/o-alienista.pdf",capa:"capas/o-alienista.jpg",cores:["#536c62","#b2bca8"]},
+{titulo:"A Escrava Isaura",autor:"Bernardo Guimarães",categoria:"História",pdf:"pdfs/a-escrava-isaura.pdf",capa:"capas/a-escrava-isaura.jpg",cores:["#795b4c","#c6a68a"]}
+];
+const grade=document.getElementById("acervo"),busca=document.getElementById("busca"),contador=document.getElementById("contador"),vazio=document.getElementById("sem-resultados"),botoes=[...document.querySelectorAll(".filter")];let categoriaAtiva="Todos";
+function normalizar(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim()}
+function criarCartao(livro){
+const card=document.createElement("article");card.className="card";
+const cw=document.createElement("div");cw.className="cover-wrap";const fb=document.createElement("div");fb.className="fallback";fb.style.setProperty("--a",livro.cores?.[0]||"#2F6F5E");fb.style.setProperty("--b",livro.cores?.[1]||"#3B6E8C");
+const marca=document.createElement("span");marca.textContent="Estante que Acolhe";const tit=document.createElement("strong");tit.textContent=livro.titulo;const aut=document.createElement("small");aut.textContent=livro.autor;fb.append(marca,tit,aut);cw.append(fb);
+if(livro.capa){const img=document.createElement("img");img.src=livro.capa;img.alt="Capa de "+livro.titulo;img.loading="lazy";img.onload=()=>fb.hidden=true;img.onerror=()=>{img.remove();fb.hidden=false};cw.append(img)}
+const info=document.createElement("div");info.className="info";const tag=document.createElement("span");tag.className="tag";tag.textContent=livro.categoria;const h=document.createElement("h3");h.textContent=livro.titulo;const p=document.createElement("p");p.className="author";p.textContent="por "+livro.autor;
+const actions=document.createElement("div");actions.className="actions";const ler=document.createElement("a");ler.className="read";ler.href=livro.pdf;ler.target="_blank";ler.rel="noopener";ler.textContent="Ler Online";const down=document.createElement("a");down.className="download";down.href=livro.pdf;down.setAttribute("download","");down.textContent="Baixar PDF";actions.append(ler,down);info.append(tag,h,p,actions);card.append(cw,info);return card}
+function renderizar(){const termo=normalizar(busca.value);const encontrados=acervo.filter(l=>normalizar(l.titulo+" "+l.autor).includes(termo)&&(categoriaAtiva==="Todos"||l.categoria===categoriaAtiva));grade.replaceChildren(...encontrados.map(criarCartao));contador.textContent=encontrados.length+" "+(encontrados.length===1?"obra disponível":"obras disponíveis");vazio.style.display=encontrados.length?"none":"block"}
+busca.addEventListener("input",renderizar);botoes.forEach(btn=>btn.addEventListener("click",()=>{categoriaAtiva=btn.dataset.categoria;botoes.forEach(b=>{const on=b===btn;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});renderizar()}));renderizar();
+</script></body></html>
