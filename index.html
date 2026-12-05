@@ -51,14 +51,8 @@ footer{padding:28px 0 34px;color:#ffffffdf;background:#263f38;text-align:center}
 </main>
 <footer><div class="wrap"><p class="signature">Uma iniciativa do Projeto GERAÇÃO QUE ACOLHE – SENAC Votuporanga | Turma 24</p><p class="legal">As obras disponibilizadas devem estar em Domínio Público, conforme a Lei nº 9.610/98, ou possuir licença aberta. As edições devem ser obtidas e conferidas em repositórios oficiais (Portal Domínio Público, Wikisource e Project Gutenberg), observando também os direitos das traduções e edições utilizadas.</p></div></footer>
 <script>
-/*
-COMO CADASTRAR LIVROS:
-1) Envie o PDF para pdfs/ e, se houver, a imagem para capas/.
-2) Copie um objeto abaixo e cole dentro do array, separando por vírgula.
-3) Atualize titulo, autor, categoria, pdf e capa.
-4) Sem capa? Use capa: "" e o site cria uma capa editorial automaticamente.
-5) Confirme que a obra/edição pode ser distribuída legalmente no Brasil.
-*/
+/* O catálogo é renderizado após o HTML estar pronto. As capas editoriais em CSS
+   aparecem imediatamente; uma imagem enviada para capas/ substitui a capa automática. */
 const acervo = [
 {titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",pdf:"pdfs/dom-casmurro.pdf",capa:"capas/dom-casmurro.jpg",cores:["#315b4b","#8aa18a"]},
 {titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",pdf:"pdfs/o-guarani.pdf",capa:"capas/o-guarani.jpg",cores:["#315c69","#9ab5ad"]},
@@ -71,15 +65,109 @@ const acervo = [
 {titulo:"O Alienista",autor:"Machado de Assis",categoria:"Filosofia",pdf:"pdfs/o-alienista.pdf",capa:"capas/o-alienista.jpg",cores:["#536c62","#b2bca8"]},
 {titulo:"A Escrava Isaura",autor:"Bernardo Guimarães",categoria:"História",pdf:"pdfs/a-escrava-isaura.pdf",capa:"capas/a-escrava-isaura.jpg",cores:["#795b4c","#c6a68a"]}
 ];
-const grade=document.getElementById("acervo"),busca=document.getElementById("busca"),contador=document.getElementById("contador"),vazio=document.getElementById("sem-resultados"),botoes=[...document.querySelectorAll(".filter")];let categoriaAtiva="Todos";
-function normalizar(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR").trim()}
-function criarCartao(livro){
-const card=document.createElement("article");card.className="card";
-const cw=document.createElement("div");cw.className="cover-wrap";const fb=document.createElement("div");fb.className="fallback";fb.style.setProperty("--a",livro.cores?.[0]||"#2F6F5E");fb.style.setProperty("--b",livro.cores?.[1]||"#3B6E8C");
-const marca=document.createElement("span");marca.textContent="Estante que Acolhe";const tit=document.createElement("strong");tit.textContent=livro.titulo;const aut=document.createElement("small");aut.textContent=livro.autor;fb.append(marca,tit,aut);cw.append(fb);
-if(livro.capa){const img=document.createElement("img");img.src=livro.capa;img.alt="Capa de "+livro.titulo;img.loading="lazy";img.onload=()=>fb.hidden=true;img.onerror=()=>{img.remove();fb.hidden=false};cw.append(img)}
-const info=document.createElement("div");info.className="info";const tag=document.createElement("span");tag.className="tag";tag.textContent=livro.categoria;const h=document.createElement("h3");h.textContent=livro.titulo;const p=document.createElement("p");p.className="author";p.textContent="por "+livro.autor;
-const actions=document.createElement("div");actions.className="actions";const ler=document.createElement("a");ler.className="read";ler.href=livro.pdf;ler.target="_blank";ler.rel="noopener";ler.textContent="Ler Online";const down=document.createElement("a");down.className="download";down.href=livro.pdf;down.setAttribute("download","");down.textContent="Baixar PDF";actions.append(ler,down);info.append(tag,h,p,actions);card.append(cw,info);return card}
-function renderizar(){const termo=normalizar(busca.value);const encontrados=acervo.filter(l=>normalizar(l.titulo+" "+l.autor).includes(termo)&&(categoriaAtiva==="Todos"||l.categoria===categoriaAtiva));grade.replaceChildren(...encontrados.map(criarCartao));contador.textContent=encontrados.length+" "+(encontrados.length===1?"obra disponível":"obras disponíveis");vazio.style.display=encontrados.length?"none":"block"}
-busca.addEventListener("input",renderizar);botoes.forEach(btn=>btn.addEventListener("click",()=>{categoriaAtiva=btn.dataset.categoria;botoes.forEach(b=>{const on=b===btn;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))});renderizar()}));renderizar();
+
+function normalizar(valor) {
+  return String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+function criarCartao(livro) {
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const capa = document.createElement("div");
+  capa.className = "cover-wrap";
+  const automatica = document.createElement("div");
+  automatica.className = "fallback";
+  automatica.style.setProperty("--a", livro.cores[0]);
+  automatica.style.setProperty("--b", livro.cores[1]);
+
+  const marca = document.createElement("span");
+  marca.textContent = "Estante que Acolhe";
+  const tituloCapa = document.createElement("strong");
+  tituloCapa.textContent = livro.titulo;
+  const autorCapa = document.createElement("small");
+  autorCapa.textContent = livro.autor;
+  automatica.append(marca, tituloCapa, autorCapa);
+  capa.append(automatica);
+
+  if (livro.capa) {
+    const img = document.createElement("img");
+    img.src = livro.capa;
+    img.alt = "Capa de " + livro.titulo;
+    img.loading = "lazy";
+    img.onload = function () { automatica.hidden = true; };
+    img.onerror = function () { img.remove(); automatica.hidden = false; };
+    capa.append(img);
+  }
+
+  const info = document.createElement("div");
+  info.className = "info";
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = livro.categoria;
+  const titulo = document.createElement("h3");
+  titulo.textContent = livro.titulo;
+  const autor = document.createElement("p");
+  autor.className = "author";
+  autor.textContent = "por " + livro.autor;
+
+  const acoes = document.createElement("div");
+  acoes.className = "actions";
+  const ler = document.createElement("a");
+  ler.className = "read";
+  ler.href = livro.pdf;
+  ler.target = "_blank";
+  ler.rel = "noopener";
+  ler.textContent = "Ler Online";
+  const baixar = document.createElement("a");
+  baixar.className = "download";
+  baixar.href = livro.pdf;
+  baixar.setAttribute("download", "");
+  baixar.textContent = "Baixar PDF";
+  acoes.append(ler, baixar);
+  info.append(tag, titulo, autor, acoes);
+  card.append(capa, info);
+  return card;
+}
+
+function iniciarAcervo() {
+  const grade = document.getElementById("acervo");
+  const busca = document.getElementById("busca");
+  const contador = document.getElementById("contador");
+  const vazio = document.getElementById("sem-resultados");
+  const botoes = Array.from(document.querySelectorAll(".filter"));
+  if (!grade || !busca || !contador || !vazio) return;
+
+  let categoriaAtiva = "Todos";
+  function renderizar() {
+    const termo = normalizar(busca.value);
+    const encontrados = acervo.filter(function (livro) {
+      const combinaTexto = normalizar(livro.titulo + " " + livro.autor).includes(termo);
+      const combinaCategoria = categoriaAtiva === "Todos" || livro.categoria === categoriaAtiva;
+      return combinaTexto && combinaCategoria;
+    });
+    grade.replaceChildren();
+    encontrados.forEach(function (livro) { grade.appendChild(criarCartao(livro)); });
+    contador.textContent = encontrados.length + (encontrados.length === 1 ? " obra disponível" : " obras disponíveis");
+    vazio.style.display = encontrados.length ? "none" : "block";
+  }
+
+  busca.addEventListener("input", renderizar);
+  botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      categoriaAtiva = botao.getAttribute("data-categoria") || "Todos";
+      botoes.forEach(function (item) {
+        const ativo = item === botao;
+        item.classList.toggle("active", ativo);
+        item.setAttribute("aria-pressed", String(ativo));
+      });
+      renderizar();
+    });
+  });
+  renderizar();
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarAcervo);
+} else {
+  iniciarAcervo();
+}
 </script></body></html>
