@@ -77,6 +77,8 @@ main{padding-bottom:64px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto;padding-top:18px}
 .actions a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:45px;padding:9px 8px;border-radius:11px;text-decoration:none;text-align:center;font-size:.75rem;font-weight:800;transition:background .18s,border-color .18s,transform .18s}
 .actions a:hover{transform:translateY(-1px)}
+.actions a.listen{grid-column:1/-1;color:#fff;background:var(--wine);border:1px solid var(--wine)}
+.actions a.listen:hover{background:var(--terracotta);border-color:var(--terracotta)}
 .read{color:#fff;background:var(--accent);border:1px solid var(--accent)}
 .read:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .download{color:var(--terracotta);border:1px solid #d9bba7;background:#fffdfa}
@@ -116,7 +118,7 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 /* O catálogo é renderizado após o HTML estar pronto. As capas editoriais em CSS
    aparecem imediatamente; uma imagem enviada para capas/ substitui a capa automática. */
 const acervo = [
-{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",capa:"",cores:["#762f2d","#b65b43"]},
+{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",audioURL:"https://www.audiobookgratis.com.br/livro/dom-casmurro",capa:"",cores:["#762f2d","#b65b43"]},
 {titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",sinopse:"Em meio à natureza brasileira, nasce uma história de coragem, lealdade e afeto. Acompanhe Peri e Ceci em uma aventura marcada pelo encontro de mundos.",selo:"Aventura e coragem",pdf:"pdfs/o-guarani.pdf",capa:"",cores:["#172f4b","#47617c"]},
 {titulo:"O Cortiço",autor:"Aluísio Azevedo",categoria:"Literatura Brasileira",sinopse:"A vida de moradores de uma habitação coletiva revela sonhos, conflitos e desigualdades do Brasil urbano. Um retrato intenso das relações humanas e sociais.",selo:"Retrato social marcante",pdf:"pdfs/cortico.pdf",capa:"",cores:["#6b432e","#b57b4d"]},
 {titulo:"A Metamorfose",autor:"Franz Kafka",categoria:"Contos e Crônicas",sinopse:"Ao despertar transformado em um inseto, Gregor Samsa vê sua rotina e seus vínculos mudarem profundamente. Uma narrativa breve e marcante sobre identidade, família e pertencimento.",selo:"Leitura breve e intensa",pdf:"pdfs/a-metamorfose.pdf",capa:"",cores:["#343b36","#737d61"]},
@@ -198,6 +200,16 @@ function criarCartao(livro) {
   baixar.setAttribute("download", "");
   baixar.textContent = "↓ Baixar PDF";
   acoes.append(ler, baixar);
+  if (livro.audioURL) {
+    const ouvir = document.createElement("a");
+    ouvir.className = "listen";
+    ouvir.href = livro.audioURL;
+    ouvir.target = "_blank";
+    ouvir.rel = "noopener noreferrer";
+    ouvir.textContent = "♫ Ouvir audiolivro grátis";
+    ouvir.setAttribute("aria-label", "Ouvir Dom Casmurro no site Audiobook Grátis; abre em nova aba");
+    acoes.append(ouvir);
+  }
   info.append(tag, titulo, autor, sinopse, selo, acoes);
   card.append(capa, info);
   return card;
