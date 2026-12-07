@@ -81,8 +81,6 @@ main{padding-bottom:64px}
 .read:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .download{color:var(--terracotta);border:1px solid #d9bba7;background:#fffdfa}
 .download:hover{background:#f8eee5;border-color:var(--accent)}
-.actions a.listen{grid-column:1/-1;color:#fff;background:var(--wine);border:1px solid var(--wine)}
-.actions a.listen:hover{background:var(--terracotta);border-color:var(--terracotta)}
 .empty{display:none;margin-top:22px;padding:32px 20px;text-align:center;color:var(--muted);background:#fffdfa;border:1px dashed #ddcbb9;border-radius:16px}
 .empty strong{display:block;color:var(--ink);font:600 1.2rem var(--serif)}
 footer{padding:31px 0 36px;color:#f8e9dc;background:#34231e;text-align:center}
@@ -118,21 +116,21 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 /* O catálogo é renderizado após o HTML estar pronto. As capas editoriais em CSS
    aparecem imediatamente; uma imagem enviada para capas/ substitui a capa automática. */
 const acervo = [
-{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",audioURL:"https://www.audiobookgratis.com.br/livro/dom-casmurro",capa:"",cores:["#762f2d","#b65b43"]},
-{titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",sinopse:"Em meio à natureza brasileira, nasce uma história de coragem, lealdade e afeto. Acompanhe Peri e Ceci em uma aventura marcada pelo encontro de mundos.",selo:"Aventura e coragem",pdf:"pdfs/o-guarani.pdf",audioURL1:"https://www.audiobookgratis.com.br/livro/o-guarani-vol-1",audioURL2:"https://audiobookgratis.com.br/livro/o-guarani-vol-2",capa:"",cores:["#172f4b","#47617c"]},
-{titulo:"O Cortiço",autor:"Aluísio Azevedo",categoria:"Literatura Brasileira",sinopse:"A vida de moradores de uma habitação coletiva revela sonhos, conflitos e desigualdades do Brasil urbano. Um retrato intenso das relações humanas e sociais.",selo:"Retrato social marcante",pdf:"pdfs/cortico.pdf",audioURL:"https://www.audiobookgratis.com.br/livro/o-cortico",capa:"",cores:["#6b432e","#b57b4d"]},
-{titulo:"A Metamorfose",autor:"Franz Kafka",categoria:"Contos e Crônicas",sinopse:"Ao despertar transformado em um inseto, Gregor Samsa vê sua rotina e seus vínculos mudarem profundamente. Uma narrativa breve e marcante sobre identidade, família e pertencimento.",selo:"Leitura breve e intensa",pdf:"pdfs/a-metamorfose.pdf",audioURL:"https://podcasts.apple.com/pt/podcast/a-metamorfose-franz-kafka-audiolivro-livro-sonoro/id1700358176?i=1000710698135",capa:"",cores:["#343b36","#737d61"]},
+{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",capa:"",cores:["#762f2d","#b65b43"]},
+{titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",sinopse:"Em meio à natureza brasileira, nasce uma história de coragem, lealdade e afeto. Acompanhe Peri e Ceci em uma aventura marcada pelo encontro de mundos.",selo:"Aventura e coragem",pdf:"pdfs/o-guarani.pdf",capa:"",cores:["#172f4b","#47617c"]},
+{titulo:"O Cortiço",autor:"Aluísio Azevedo",categoria:"Literatura Brasileira",sinopse:"A vida de moradores de uma habitação coletiva revela sonhos, conflitos e desigualdades do Brasil urbano. Um retrato intenso das relações humanas e sociais.",selo:"Retrato social marcante",pdf:"pdfs/cortico.pdf",capa:"",cores:["#6b432e","#b57b4d"]},
+{titulo:"A Metamorfose",autor:"Franz Kafka",categoria:"Contos e Crônicas",sinopse:"Ao despertar transformado em um inseto, Gregor Samsa vê sua rotina e seus vínculos mudarem profundamente. Uma narrativa breve e marcante sobre identidade, família e pertencimento.",selo:"Leitura breve e intensa",pdf:"pdfs/a-metamorfose.pdf",capa:"",cores:["#343b36","#737d61"]},
 {titulo:"Avatar",autor:"Théophile Gautier",categoria:"Literatura Estrangeira",sinopse:"Uma narrativa fantástica que atravessa os limites da identidade e do desejo. Gautier convida o leitor a refletir sobre aparência, alma e o mistério de ser quem somos.",selo:"Fantasia e mistério",pdf:"pdfs/avatar.pdf",capa:"",cores:["#5a2634","#9c4e56"]},
-{titulo:"Iracema",autor:"José de Alencar",categoria:"Romance",sinopse:"Às margens da paisagem brasileira, Iracema e Martim vivem um amor atravessado por diferenças culturais e pelo destino. Uma obra poética sobre encontros, escolhas e origens.",selo:"Romance poético",pdf:"pdfs/iracema.pdf",audioURL:"https://audiobookgratis.com.br/livro/iracema",capa:"",cores:["#6a4b26","#c18a3e"]},
+{titulo:"Iracema",autor:"José de Alencar",categoria:"Romance",sinopse:"Às margens da paisagem brasileira, Iracema e Martim vivem um amor atravessado por diferenças culturais e pelo destino. Uma obra poética sobre encontros, escolhas e origens.",selo:"Romance poético",pdf:"pdfs/iracema.pdf",capa:"",cores:["#6a4b26","#c18a3e"]},
 {titulo:"Macunaíma",autor:"Mário de Andrade",categoria:"Literatura Brasileira",sinopse:"Acompanhe as aventuras do herói sem nenhum caráter em uma viagem cheia de humor, fantasia e brasilidade. Uma obra inventiva que mistura lendas, linguagem e culturas do país.",selo:"Uma viagem pela brasilidade",pdf:"pdfs/macunaima.pdf",capa:"",cores:["#343b36","#737d61"]},
-{titulo:"Memórias Póstumas de Brás Cubas",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Depois de morrer, Brás Cubas decide contar sua vida com ironia e franqueza inesperadas. Um clássico inteligente e provocador sobre vaidade, sociedade e escolhas humanas.",selo:"Ironia que provoca reflexão",pdf:"pdfs/memorias-postumas-bras-cubas.pdf",audioURL:"https://hearyourdocs.com/pt/audiolivros/memorias-postumas-de-bras-cubas.html",capa:"",cores:["#49263b","#86536a"]},
-{titulo:"Senhora",autor:"José de Alencar",categoria:"Romance",sinopse:"Aurélia Camargo desafia as convenções sociais ao transformar o casamento em um jogo de poder e sentimentos. Uma história sobre amor, dignidade e as contradições da sociedade.",selo:"Romance de época",pdf:"pdfs/senhora.pdf",audioURL:"https://audiobookgratis.com.br/livro/senhora",capa:"",cores:["#263b52","#687d8c"]},
+{titulo:"Memórias Póstumas de Brás Cubas",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Depois de morrer, Brás Cubas decide contar sua vida com ironia e franqueza inesperadas. Um clássico inteligente e provocador sobre vaidade, sociedade e escolhas humanas.",selo:"Ironia que provoca reflexão",pdf:"pdfs/memorias-postumas-bras-cubas.pdf",capa:"",cores:["#49263b","#86536a"]},
+{titulo:"Senhora",autor:"José de Alencar",categoria:"Romance",sinopse:"Aurélia Camargo desafia as convenções sociais ao transformar o casamento em um jogo de poder e sentimentos. Uma história sobre amor, dignidade e as contradições da sociedade.",selo:"Romance de época",pdf:"pdfs/senhora.pdf",capa:"",cores:["#263b52","#687d8c"]},
 {"titulo":"Missa do Galo","autor":"Machado de Assis","categoria":"Contos e Crônicas","sinopse":"Na noite de Natal, uma conversa inesperada entre Nogueira e Conceição cria uma atmosfera de delicadeza, silêncio e mistério. Um conto breve que convida a perceber o que nem sempre é dito.","selo":"Leitura Rápida • 10 min","pdf":"pdfs/missadogalo.pdf","capa":"","cores":["#6a3d2b","#b77a4a"]},
 {"titulo":"Drácula","autor":"Bram Stoker","categoria":"Literatura Estrangeira","sinopse":"Cartas e diários conduzem o leitor a um suspense gótico sobre o misterioso Conde Drácula. Uma jornada de coragem, amizade e mistério que atravessa fronteiras.","selo":"Mistério e suspense","pdf":"pdfs/dracula.pdf","capa":"","cores":["#321f32","#75445a"]},
-{"titulo":"Os Lusíadas","autor":"Luís de Camões","categoria":"Poesia","sinopse":"Nesta grande epopeia da língua portuguesa, Camões celebra viagens, desafios e personagens da história de Portugal. Uma obra poética para explorar versos, mitos e aventuras.","selo":"Grande poema épico","pdf":"pdfs/luisadas.pdf","audioURL":"https://hearyourdocs.com/pt/audiolivros/os-lusiadas.html","capa":"","cores":["#273e4b","#66818a"]},
-{"titulo":"Eurico, o Presbítero","autor":"Alexandre Herculano","categoria":"História","sinopse":"Em meio aos conflitos da Península Ibérica medieval, Eurico enfrenta dilemas entre amor, fé e dever. Um romance histórico que aproxima o leitor de outra época.","selo":"Romance histórico","pdf":"pdfs/eurico.pdf","audioURL":"https://www.audiobookgratis.com.br/livro/eurico-o-presbytero","capa":"","cores":["#4c3829","#98734d"]},
-{"titulo":"O Mulato","autor":"Aluísio Azevedo","categoria":"Literatura Brasileira","sinopse":"Ambientado no Maranhão do século XIX, o romance acompanha Raimundo diante do preconceito e das convenções sociais. Uma leitura importante sobre desigualdade, identidade e justiça.","selo":"Clássico de crítica social","pdf":"pdfs/omulato.pdf","audioURL":"https://hearyourdocs.com/pt/audiolivros/o-mulato.html","capa":"","cores":["#65402f","#ad7450"]},
-{"titulo":"A Normalista","autor":"Adolfo Caminha","categoria":"Romance","sinopse":"Maria do Carmo vive os desafios da juventude em uma sociedade marcada por aparências e regras rígidas. Um romance naturalista que observa escolhas, pressões e relações humanas.","selo":"Romance naturalista","pdf":"pdfs/normalista.pdf","audioURL":"https://audiobookgratis.com.br/livro/a-normalista","capa":"","cores":["#5b3544","#a56a75"]},
+{"titulo":"Os Lusíadas","autor":"Luís de Camões","categoria":"Poesia","sinopse":"Nesta grande epopeia da língua portuguesa, Camões celebra viagens, desafios e personagens da história de Portugal. Uma obra poética para explorar versos, mitos e aventuras.","selo":"Grande poema épico","pdf":"pdfs/luisadas.pdf","capa":"","cores":["#273e4b","#66818a"]},
+{"titulo":"Eurico, o Presbítero","autor":"Alexandre Herculano","categoria":"História","sinopse":"Em meio aos conflitos da Península Ibérica medieval, Eurico enfrenta dilemas entre amor, fé e dever. Um romance histórico que aproxima o leitor de outra época.","selo":"Romance histórico","pdf":"pdfs/eurico.pdf","capa":"","cores":["#4c3829","#98734d"]},
+{"titulo":"O Mulato","autor":"Aluísio Azevedo","categoria":"Literatura Brasileira","sinopse":"Ambientado no Maranhão do século XIX, o romance acompanha Raimundo diante do preconceito e das convenções sociais. Uma leitura importante sobre desigualdade, identidade e justiça.","selo":"Clássico de crítica social","pdf":"pdfs/omulato.pdf","capa":"","cores":["#65402f","#ad7450"]},
+{"titulo":"A Normalista","autor":"Adolfo Caminha","categoria":"Romance","sinopse":"Maria do Carmo vive os desafios da juventude em uma sociedade marcada por aparências e regras rígidas. Um romance naturalista que observa escolhas, pressões e relações humanas.","selo":"Romance naturalista","pdf":"pdfs/normalista.pdf","capa":"","cores":["#5b3544","#a56a75"]},
 {"titulo":"Bom-Crioulo","autor":"Adolfo Caminha","categoria":"Literatura Brasileira","sinopse":"A história de Amaro aborda desejo, afeto e exclusão em uma sociedade profundamente hierarquizada. Uma obra marcante do Naturalismo brasileiro, que provoca reflexão sobre preconceito e humanidade.","selo":"Leitura para refletir","pdf":"pdfs/bomcrioulo.pdf","capa":"","cores":["#283b42","#607b7a"]}
 ];
 
@@ -200,34 +198,6 @@ function criarCartao(livro) {
   baixar.setAttribute("download", "");
   baixar.textContent = "↓ Baixar PDF";
   acoes.append(ler, baixar);
-  if (livro.audioURL) {
-    const ouvir = document.createElement("a");
-    ouvir.className = "listen";
-    ouvir.href = livro.audioURL;
-    ouvir.target = "_blank";
-    ouvir.rel = "noopener noreferrer";
-    ouvir.textContent = "♫ Ouvir audiolivro grátis";
-    ouvir.setAttribute("aria-label", "Ouvir " + livro.titulo + " em audiolivro grátis; abre em nova aba");
-    acoes.append(ouvir);
-  }
-  if (livro.audioURL1) {
-    const ouvir1 = document.createElement("a");
-    ouvir1.className = "listen";
-    ouvir1.href = livro.audioURL1;
-    ouvir1.target = "_blank";
-    ouvir1.rel = "noopener noreferrer";
-    ouvir1.textContent = "♫ Ouvir audiolivro grátis — Volume 1";
-    acoes.append(ouvir1);
-  }
-  if (livro.audioURL2) {
-    const ouvir2 = document.createElement("a");
-    ouvir2.className = "listen";
-    ouvir2.href = livro.audioURL2;
-    ouvir2.target = "_blank";
-    ouvir2.rel = "noopener noreferrer";
-    ouvir2.textContent = "♫ Ouvir audiolivro grátis — Volume 2";
-    acoes.append(ouvir2);
-  }
   info.append(tag, titulo, autor, sinopse, selo, acoes);
   card.append(capa, info);
   return card;
