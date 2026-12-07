@@ -116,7 +116,7 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 /* O catálogo é renderizado após o HTML estar pronto. As capas editoriais em CSS
    aparecem imediatamente; uma imagem enviada para capas/ substitui a capa automática. */
 const acervo = [
-{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",capa:"",cores:["#762f2d","#b65b43"]},
+{titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",leitorURL:"leitor.html?livro=dom-casmurro",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",capa:"",cores:["#762f2d","#b65b43"]},
 {titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",sinopse:"Em meio à natureza brasileira, nasce uma história de coragem, lealdade e afeto. Acompanhe Peri e Ceci em uma aventura marcada pelo encontro de mundos.",selo:"Aventura e coragem",pdf:"pdfs/o-guarani.pdf",capa:"",cores:["#172f4b","#47617c"]},
 {titulo:"O Cortiço",autor:"Aluísio Azevedo",categoria:"Literatura Brasileira",sinopse:"A vida de moradores de uma habitação coletiva revela sonhos, conflitos e desigualdades do Brasil urbano. Um retrato intenso das relações humanas e sociais.",selo:"Retrato social marcante",pdf:"pdfs/cortico.pdf",capa:"",cores:["#6b432e","#b57b4d"]},
 {titulo:"A Metamorfose",autor:"Franz Kafka",categoria:"Contos e Crônicas",sinopse:"Ao despertar transformado em um inseto, Gregor Samsa vê sua rotina e seus vínculos mudarem profundamente. Uma narrativa breve e marcante sobre identidade, família e pertencimento.",selo:"Leitura breve e intensa",pdf:"pdfs/a-metamorfose.pdf",capa:"",cores:["#343b36","#737d61"]},
@@ -188,10 +188,9 @@ function criarCartao(livro) {
   acoes.className = "actions";
   const ler = document.createElement("a");
   ler.className = "read";
-  ler.href = livro.pdf;
-  ler.target = "_blank";
-  ler.rel = "noopener";
-  ler.textContent = "↗ Ler Online";
+  ler.href = livro.leitorURL || livro.pdf;
+  if (!livro.leitorURL) { ler.target = "_blank"; ler.rel = "noopener"; }
+  ler.textContent = livro.leitorURL ? "♡ Ler confortavelmente" : "↗ Ler Online";
   const baixar = document.createElement("a");
   baixar.className = "download";
   baixar.href = livro.pdf;
