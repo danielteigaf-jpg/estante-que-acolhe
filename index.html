@@ -119,7 +119,7 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
    aparecem imediatamente; uma imagem enviada para capas/ substitui a capa automática. */
 const acervo = [
 {titulo:"Dom Casmurro",autor:"Machado de Assis",categoria:"Literatura Brasileira",sinopse:"Entre lembranças e dúvidas, Bentinho revisita sua história com Capitu. Uma leitura envolvente sobre amor, memória e os limites entre certeza e imaginação.",selo:"Clássico nacional",pdf:"pdfs/dom-casmurro.pdf",audioURL:"https://www.audiobookgratis.com.br/livro/dom-casmurro",capa:"",cores:["#762f2d","#b65b43"]},
-{titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",sinopse:"Em meio à natureza brasileira, nasce uma história de coragem, lealdade e afeto. Acompanhe Peri e Ceci em uma aventura marcada pelo encontro de mundos.",selo:"Aventura e coragem",pdf:"pdfs/o-guarani.pdf",capa:"",cores:["#172f4b","#47617c"]},
+{titulo:"O Guarani",autor:"José de Alencar",categoria:"Romance",sinopse:"Em meio à natureza brasileira, nasce uma história de coragem, lealdade e afeto. Acompanhe Peri e Ceci em uma aventura marcada pelo encontro de mundos.",selo:"Aventura e coragem",pdf:"pdfs/o-guarani.pdf",audioURL1:"https://www.audiobookgratis.com.br/livro/o-guarani-vol-1",audioURL2:"https://audiobookgratis.com.br/livro/o-guarani-vol-2",capa:"",cores:["#172f4b","#47617c"]},
 {titulo:"O Cortiço",autor:"Aluísio Azevedo",categoria:"Literatura Brasileira",sinopse:"A vida de moradores de uma habitação coletiva revela sonhos, conflitos e desigualdades do Brasil urbano. Um retrato intenso das relações humanas e sociais.",selo:"Retrato social marcante",pdf:"pdfs/cortico.pdf",capa:"",cores:["#6b432e","#b57b4d"]},
 {titulo:"A Metamorfose",autor:"Franz Kafka",categoria:"Contos e Crônicas",sinopse:"Ao despertar transformado em um inseto, Gregor Samsa vê sua rotina e seus vínculos mudarem profundamente. Uma narrativa breve e marcante sobre identidade, família e pertencimento.",selo:"Leitura breve e intensa",pdf:"pdfs/a-metamorfose.pdf",capa:"",cores:["#343b36","#737d61"]},
 {titulo:"Avatar",autor:"Théophile Gautier",categoria:"Literatura Estrangeira",sinopse:"Uma narrativa fantástica que atravessa os limites da identidade e do desejo. Gautier convida o leitor a refletir sobre aparência, alma e o mistério de ser quem somos.",selo:"Fantasia e mistério",pdf:"pdfs/avatar.pdf",capa:"",cores:["#5a2634","#9c4e56"]},
@@ -209,6 +209,24 @@ function criarCartao(livro) {
     ouvir.textContent = "♫ Ouvir audiolivro grátis";
     ouvir.setAttribute("aria-label", "Ouvir Dom Casmurro no site Audiobook Grátis; abre em nova aba");
     acoes.append(ouvir);
+  }
+  if (livro.audioURL1) {
+    const ouvir1 = document.createElement("a");
+    ouvir1.className = "listen";
+    ouvir1.href = livro.audioURL1;
+    ouvir1.target = "_blank";
+    ouvir1.rel = "noopener noreferrer";
+    ouvir1.textContent = "♫ Ouvir audiolivro grátis — Volume 1";
+    acoes.append(ouvir1);
+  }
+  if (livro.audioURL2) {
+    const ouvir2 = document.createElement("a");
+    ouvir2.className = "listen";
+    ouvir2.href = livro.audioURL2;
+    ouvir2.target = "_blank";
+    ouvir2.rel = "noopener noreferrer";
+    ouvir2.textContent = "♫ Ouvir audiolivro grátis — Volume 2";
+    acoes.append(ouvir2);
   }
   info.append(tag, titulo, autor, sinopse, selo, acoes);
   card.append(capa, info);
