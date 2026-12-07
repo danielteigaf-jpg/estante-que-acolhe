@@ -83,6 +83,22 @@ main{padding-bottom:64px}
 .download:hover{background:#f8eee5;border-color:var(--accent)}
 .empty{display:none;margin-top:22px;padding:32px 20px;text-align:center;color:var(--muted);background:#fffdfa;border:1px dashed #ddcbb9;border-radius:16px}
 .empty strong{display:block;color:var(--ink);font:600 1.2rem var(--serif)}
+/* Frase do dia: conteúdo autoral, sem dependência de serviços externos. */
+.daily-quote{position:relative;isolation:isolate;overflow:hidden;margin:28px 0 30px;padding:clamp(22px,4vw,34px);border:1px solid #e4d2bf;border-radius:20px;background:linear-gradient(125deg,#fffaf3 0%,#f3e6d7 100%);box-shadow:0 12px 30px #3d251e0d}
+.daily-quote:after{content:"“";position:absolute;z-index:-1;right:22px;top:-48px;font:190px/1 var(--serif);color:#c85a3214}
+.daily-label{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.daily-label span{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #d99b5222}
+.daily-quote blockquote{max-width:850px;margin:17px 0 13px;color:var(--wine);font:600 clamp(1.45rem,3.8vw,2.15rem)/1.35 var(--serif);letter-spacing:-.02em}
+.daily-reflection{max-width:780px;margin:0;color:#705d51;font-size:.91rem;line-height:1.75}
+.daily-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:15px;border-top:1px solid #dfcbb7}
+.daily-date{color:#8b7565;font-size:.72rem;font-weight:700;letter-spacing:.06em}
+.daily-credit{color:#8b5a37;font-size:.72rem;font-weight:700}
+.daily-actions{display:flex;gap:9px;flex-wrap:wrap}
+.daily-actions button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 13px;border:1px solid #d9bba7;border-radius:10px;background:#fffdfa;color:var(--terracotta);font:700 .75rem var(--sans);cursor:pointer;transition:background .18s,border-color .18s}
+.daily-actions button:hover{background:#f8eee5;border-color:var(--accent)}
+.daily-actions button:focus-visible{outline:3px solid #c85a3266;outline-offset:2px}
+@media(max-width:480px){.daily-meta{align-items:flex-start;flex-direction:column}.daily-actions{width:100%}.daily-actions button{flex:1;justify-content:center}}
+
 footer{padding:31px 0 36px;color:#f8e9dc;background:#34231e;text-align:center}
 footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:800px;margin:11px auto 0!important;color:#d8c2b3;font-size:.71rem}
 @media(min-width:700px){.hero{padding:75px 0 91px}.intro{padding:25px 28px}.cover-wrap{height:258px}.featured{padding:28px 32px}}
@@ -96,6 +112,20 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 <main class="wrap">
 <section class="featured" aria-labelledby="featured-title"><div class="featured-copy"><span class="featured-kicker">✦ Sugestão para a sua espera</span><h2 id="featured-title">Uma leitura breve, uma viagem inteira</h2><p><strong>A Metamorfose</strong>, de Franz Kafka — uma narrativa curta e inesquecível sobre identidade, família e pertencimento. Abra o clássico e deixe a imaginação levar você para outro lugar.</p></div><a class="featured-link" href="pdfs/a-metamorfose.pdf" target="_blank" rel="noopener">↗ Ler agora</a></section>
 <section class="intro"><div class="intro-icon" aria-hidden="true">♡</div><div><h2>Uma pausa que pode abrir novos mundos</h2><p>Este espaço é <strong>100% gratuito</strong> e foi criado para incentivar a leitura e tornar mais leve o tempo de espera no <strong>Pronto Atendimento Pozzobon, em Votuporanga/SP</strong>. Escolha uma obra, acomode-se e aproveite a leitura.</p></div></section>
+<section class="daily-quote" aria-labelledby="daily-title">
+  <div class="daily-label"><span aria-hidden="true"></span><span id="daily-title">Uma frase para hoje</span></div>
+  <blockquote id="daily-text">Você não precisa ter todas as respostas para dar o próximo passo.</blockquote>
+  <p class="daily-reflection" id="daily-reflection">Às vezes, a coragem é continuar com cuidado, mesmo diante das dúvidas.</p>
+  <div class="daily-meta">
+    <span class="daily-date" id="daily-date"></span>
+    <span class="daily-credit">Mensagem autoral • Estante que Acolhe</span>
+    <div class="daily-actions">
+      <button type="button" id="copiar-frase" aria-label="Copiar frase e reflexão">▢ Copiar</button>
+      <button type="button" id="compartilhar-frase">↗ Compartilhar</button>
+    </div>
+  </div>
+  <p id="daily-feedback" class="daily-date" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+</section>
 <section aria-labelledby="acervo-title"><div class="section-head"><div><h2 id="acervo-title">Encontre sua próxima leitura</h2><p>Clássicos para descobrir, revisitar e compartilhar.</p></div><div class="count" id="contador" aria-live="polite">0 obras disponíveis</div></div>
 <div class="search"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar por título ou autor..." aria-label="Buscar por título ou autor"></div>
 <nav class="filters" id="filtros" aria-label="Filtrar por categoria">
@@ -133,6 +163,39 @@ const acervo = [
 {"titulo":"A Normalista","autor":"Adolfo Caminha","categoria":"Romance","sinopse":"Maria do Carmo vive os desafios da juventude em uma sociedade marcada por aparências e regras rígidas. Um romance naturalista que observa escolhas, pressões e relações humanas.","selo":"Romance naturalista","pdf":"pdfs/normalista.pdf","capa":"","cores":["#5b3544","#a56a75"]},
 {"titulo":"Bom-Crioulo","autor":"Adolfo Caminha","categoria":"Literatura Brasileira","sinopse":"A história de Amaro aborda desejo, afeto e exclusão em uma sociedade profundamente hierarquizada. Uma obra marcante do Naturalismo brasileiro, que provoca reflexão sobre preconceito e humanidade.","selo":"Leitura para refletir","pdf":"pdfs/bomcrioulo.pdf","capa":"","cores":["#283b42","#607b7a"]}
 ];
+
+
+/* Mensagens originais da Estante que Acolhe. A seleção muda diariamente
+   pela data local do visitante; sem API, cadastro ou serviço pago. */
+const mensagensDoDia = [
+{frase:"Você não precisa ter todas as respostas para dar o próximo passo.",reflexao:"Às vezes, a coragem não é saber exatamente para onde ir; é continuar com cuidado, mesmo diante das dúvidas."},
+{frase:"O conhecimento abre janelas onde antes só havia paredes.",reflexao:"Uma página, uma conversa ou uma pergunta podem mudar a maneira como enxergamos o mundo. Permita-se aprender algo novo."},
+{frase:"Ser gentil também é uma forma de força.",reflexao:"Acolher não significa concordar com tudo. Significa tratar as pessoas com dignidade, inclusive nos momentos difíceis."},
+{frase:"Recomeçar não apaga o caminho; transforma o que aprendemos nele.",reflexao:"Sua história não precisa ser perfeita para continuar. Experiências difíceis também podem ensinar, sem definir quem você é."},
+{frase:"Há perguntas que merecem mais atenção do que respostas apressadas.",reflexao:"Escutar, observar e refletir são formas de respeitar a complexidade da vida e das pessoas."},
+{frase:"Um pouco de cuidado, repetido todos os dias, também constrói grandes mudanças.",reflexao:"Não despreze os pequenos hábitos. O progresso costuma aparecer na constância, não na pressa."},
+{frase:"A leitura nos empresta outros olhos para olhar o mundo.",reflexao:"Ao conhecer outras histórias, ampliamos nossa compreensão e descobrimos novas maneiras de pensar."},
+{frase:"Nem todo dia precisa ser extraordinário para ter valor.",reflexao:"Os dias comuns também guardam encontros, aprendizados e pequenas alegrias. Às vezes, estar presente já é muito."},
+{frase:"Respeitar o tempo do outro também é uma forma de carinho.",reflexao:"Cada pessoa atravessa seus próprios desafios. A empatia começa quando deixamos espaço para ouvir sem julgar."},
+{frase:"A curiosidade é o começo de muitas descobertas.",reflexao:"Não tenha vergonha de perguntar. Aprender começa justamente quando reconhecemos que ainda há algo a descobrir."},
+{frase:"Coragem não é ausência de medo; é escolher com consciência apesar dele.",reflexao:"Dê nome ao que preocupa você, procure apoio quando necessário e avance no ritmo que for possível."},
+{frase:"Palavras podem construir pontes quando são usadas com responsabilidade.",reflexao:"Antes de falar, vale perguntar: isso é verdadeiro, necessário e respeitoso? A comunicação também é uma escolha ética."},
+{frase:"Cuidar de si não é egoísmo; é reconhecer que você também importa.",reflexao:"Respeitar seus limites ajuda a construir relações mais honestas e uma rotina mais sustentável."},
+{frase:"Uma boa ideia pode nascer de uma pergunta simples.",reflexao:"Observe o cotidiano com atenção. Muitas descobertas começam quando alguém decide olhar de novo."}
+];
+function iniciarFraseDoDia() {
+ const frase=document.getElementById("daily-text"), reflexao=document.getElementById("daily-reflection");
+ const dataEl=document.getElementById("daily-date"), copiar=document.getElementById("copiar-frase");
+ const compartilhar=document.getElementById("compartilhar-frase"), feedback=document.getElementById("daily-feedback");
+ if(!frase||!reflexao||!dataEl||!copiar||!compartilhar||!feedback)return;
+ const agora=new Date(), inicio=new Date(agora.getFullYear(),0,0);
+ const dia=Math.floor((agora-inicio)/86400000), item=mensagensDoDia[(dia-1)%mensagensDoDia.length];
+ frase.textContent="“"+item.frase+"”"; reflexao.textContent=item.reflexao;
+ dataEl.textContent=agora.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).toUpperCase();
+ const texto=()=>item.frase+"\\n\\n"+item.reflexao+"\\n\\nMensagem autoral • Estante que Acolhe\\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
+ copiar.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());feedback.textContent="Frase e reflexão copiadas!";}catch(e){feedback.textContent="Não foi possível copiar automaticamente neste navegador.";}});
+ compartilhar.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Frase do Dia • Estante que Acolhe",text:texto()});}else if(navigator.clipboard){await navigator.clipboard.writeText(texto());feedback.textContent="Texto copiado para você compartilhar.";}else{feedback.textContent="Use a opção Copiar para compartilhar esta mensagem.";}}catch(e){if(e&&e.name!=="AbortError")feedback.textContent="Não foi possível compartilhar neste navegador."; }});
+}
 
 function normalizar(valor) {
   return String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -239,8 +302,9 @@ function iniciarAcervo() {
   renderizar();
 }
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", iniciarAcervo);
+  document.addEventListener("DOMContentLoaded", function () { iniciarAcervo(); iniciarFraseDoDia(); });
 } else {
   iniciarAcervo();
+  iniciarFraseDoDia();
 }
 </script></body></html>
