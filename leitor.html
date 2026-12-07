@@ -134,7 +134,8 @@ function modernizeText(value){
 function safeText(html){
  const parsed=new DOMParser().parseFromString(html,"text/html");
  const root=parsed.querySelector(".mw-parser-output")||parsed.body;
- root.querySelectorAll("script,style,table,.mw-editsection,.noprint,.metadata,.navbox,.catlinks,.references,.reflist,.reference,.thumb,.gallery,.toc,.printfooter,.ws-noexport,.ws-header,.ws-footer,.ws-breadcrumbs,sup").forEach(el=>el.remove());\n root.querySelectorAll("p,div,span,h1,h2,h3,h4").forEach(el=>{const t=(el.textContent||"").trim();if(t.startsWith("Edição de referência:")||t.startsWith("5772Dom Casmurro")||t==="Dom Casmurro por Machado de Assis")el.remove();});
+ root.querySelectorAll("script,style,table,.mw-editsection,.noprint,.metadata,.navbox,.catlinks,.references,.reflist,.reference,.thumb,.gallery,.toc,.printfooter,.ws-noexport,.ws-header,.ws-footer,.ws-breadcrumbs,sup").forEach(el=>el.remove());
+ root.querySelectorAll("p,div,span,h1,h2,h3,h4").forEach(el=>{const t=(el.textContent||"").trim();if(t.startsWith("Edição de referência:")||t.startsWith("5772Dom Casmurro")||t==="Dom Casmurro por Machado de Assis")el.remove();});
  const allowed=new Set(["P","BR","EM","I","B","STRONG","H2","H3","H4","BLOCKQUOTE","UL","OL","LI","HR","DL","DT","DD"]);
  function clean(node){
   if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(modernizeText(node.textContent));
