@@ -70,6 +70,7 @@ select{max-width:230px;background:var(--paper);color:var(--ink);border:1px solid
  <div class="control-row">
   <div class="control-group"><span class="control-label">APARÊNCIA</span><button class="theme-btn" data-theme-choice="light" aria-label="Tema claro" aria-pressed="true">☀</button><button class="theme-btn" data-theme-choice="sepia" aria-label="Tema sépia" aria-pressed="false">◐</button><button class="theme-btn" data-theme-choice="dark" aria-label="Tema escuro" aria-pressed="false">☾</button></div>
   <div class="control-group"><span class="control-label">LETRA</span><button id="font-down" aria-label="Diminuir tamanho da letra">A−</button><button id="font-up" aria-label="Aumentar tamanho da letra">A+</button><span id="font-value" class="control-label">19 px</span></div>
+  <div class="control-group"><label class="control-label" for="chapter-select">CAPÍTULO</label><select id="chapter-select" aria-label="Escolher capítulo"></select></div>
   <div class="control-group"><label class="control-label" for="spacing">ESPAÇAMENTO</label><select id="spacing" aria-label="Espaçamento entre linhas"><option value="1.55">Compacto</option><option value="1.85" selected>Confortável</option><option value="2.1">Amplo</option></select></div>
   <div class="control-group"><button id="fullscreen" type="button">⛶ Tela cheia</button></div>
  </div>
@@ -125,6 +126,7 @@ function setProgress(){
  document.getElementById("progress-percent").textContent=percent+"%";
  document.getElementById("progress-fill").style.width=percent+"%";
  document.getElementById("progress-track").setAttribute("aria-valuenow",String(percent));
+ const chapterSelect=document.getElementById("chapter-select");if(chapterSelect)chapterSelect.value=String(current);
  try{localStorage.setItem(storageKey,JSON.stringify({chapter:current}));}catch(e){}
  previous.disabled=current<=1;
  next.disabled=current>=book.chapters;
@@ -158,9 +160,12 @@ async function loadChapter(number,scroll){
   setProgress();
   if(scroll)window.scrollTo({top:0,behavior:"smooth"});
  }catch(error){
-  content.className="status";
-  content.innerHTML="<strong>Não conseguimos carregar este capítulo agora.</strong><p>"+(error.message||"Verifique sua conexão e tente novamente.")+"</p>";
-  const retry=document.createElement("button");retry.textContent="Tentar novamente";retry.addEventListener("click",()=>loadChapter(current,false));content.append(retry);
+  content.className="status";content.replaceChildren();
+  const message=document.createElement("strong");message.textContent="Não conseguimos carregar este capítulo agora.";
+  const detail=document.createElement("p");detail.textContent=(error.message||"Verifique sua conexão e tente novamente.")+" É necessário estar conectado à internet para buscar o texto na Wikisource.";
+  const retry=document.createElement("button");retry.textContent="Tentar novamente";retry.addEventListener("click",()=>loadChapter(current,false));
+  const pdf=document.createElement("a");pdf.href="pdfs/dom-casmurro.pdf";pdf.textContent=" Abrir o PDF tradicional";pdf.style.display="inline-block";pdf.style.marginLeft="12px";pdf.style.color="var(--accent)";pdf.style.fontWeight="700";
+  content.append(message,detail,retry,pdf);
  }
 }
 function applySettings(settings){
@@ -184,6 +189,7 @@ document.querySelectorAll("[data-theme-choice]").forEach(btn=>btn.addEventListen
 document.getElementById("font-down").addEventListener("click",()=>applySettings({...getSettings(),font:(Number(getSettings().font)||19)-1}));
 document.getElementById("font-up").addEventListener("click",()=>applySettings({...getSettings(),font:(Number(getSettings().font)||19)+1}));
 document.getElementById("spacing").addEventListener("change",e=>applySettings({...getSettings(),spacing:e.target.value}));
+const chapterSelect=document.getElementById("chapter-select");for(let i=1;i<=book.chapters;i++){const option=document.createElement("option");option.value=String(i);option.textContent="Capítulo "+roman(i);chapterSelect.append(option);}chapterSelect.addEventListener("change",e=>loadChapter(Number(e.target.value),true));
 document.getElementById("fullscreen").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){document.getElementById("fullscreen").textContent="Tela cheia indisponível";}});
 previous.addEventListener("click",()=>loadChapter(current-1,true));
 next.addEventListener("click",()=>loadChapter(current+1,true));
