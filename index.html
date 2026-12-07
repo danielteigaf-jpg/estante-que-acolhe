@@ -197,12 +197,15 @@ function salvarMinhaEstante(){
   try{localStorage.setItem(CHAVE_MINHA_ESTANTE,JSON.stringify(minhaEstante));}
   catch(erro){/* A página continua utilizável mesmo se o navegador bloquear o armazenamento. */}
 }
+const livrosIndependentes = [
+  {titulo:"Quando Tudo Mata",autor:"Daniel Ferreira"}
+];
 function renderizarMinhaEstante(){
   const lista=document.getElementById("shelf-list");
   const vazio=document.getElementById("shelf-empty");
   const contador=document.getElementById("shelf-count");
   if(!lista||!vazio||!contador)return;
-  const livros=acervo.filter(function(livro){
+  const livros=acervo.concat(livrosIndependentes).filter(function(livro){
     return STATUS_ESTANTE.includes(minhaEstante[livro.titulo]) &&
       (filtroMinhaEstante==="Todos" || minhaEstante[livro.titulo]===filtroMinhaEstante);
   });
