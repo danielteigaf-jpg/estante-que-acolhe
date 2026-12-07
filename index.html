@@ -102,6 +102,37 @@ main{padding-bottom:64px}
 @media(max-width:520px){.daily-quote{margin:32px auto 38px;padding:27px 21px}.daily-quote:before{inset:8px}.daily-signature{flex-direction:column;gap:7px}.daily-actions{width:100%}.daily-actions button{flex:1;justify-content:center}}
 
 
+/* Palavra do Dia — um pequeno encontro diário com a língua portuguesa. */
+.word-section{position:relative;isolation:isolate;overflow:hidden;max-width:1040px;margin:48px auto 54px;padding:clamp(25px,5vw,43px);border:1px solid #e3d0bb;border-radius:25px;background:radial-gradient(circle at 8% 90%,#d99b5220 0,transparent 28%),linear-gradient(125deg,#f2e6d8 0%,#fffdf8 52%,#f7eee4 100%);box-shadow:0 18px 42px #3d251e12}
+.word-section:before{content:"";position:absolute;z-index:-1;right:-40px;top:-82px;width:250px;height:250px;border:1px solid #c18a5a35;border-radius:50%;box-shadow:0 0 0 22px #c18a5a0b,0 0 0 46px #c18a5a08}
+.word-top{text-align:center;position:relative}
+.word-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.word-kicker:before,.word-kicker:after{content:"";width:25px;height:1px;background:#c99a70}
+.word-top h2{margin:8px 0 4px;color:var(--wine);font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.03em}
+.word-top p{margin:0;color:var(--muted);font-size:.88rem}
+.word-card{position:relative;max-width:780px;margin:25px auto 0;padding:clamp(23px,4vw,36px);border:1px solid #e8d9c9;border-radius:19px;background:#fffdfaee;box-shadow:0 10px 28px #3d251e0c;text-align:center}
+.word-date{display:inline-block;padding:6px 11px;border-radius:99px;background:#f5eadc;color:#8a5937;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.word-letter{display:block;margin:12px auto -3px;color:#d9b58e;font:700 clamp(2.4rem,7vw,4.1rem)/1 var(--serif);opacity:.75}
+.word-name{margin:0;color:var(--wine);font:700 clamp(2.2rem,6vw,3.55rem)/1.13 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
+.word-class{display:inline-block;margin:12px 0 17px;padding:5px 11px;border:1px solid #e5d2bf;border-radius:99px;color:#89502f;font-size:.7rem;font-weight:800}
+.word-definition{max-width:650px;margin:0 auto;color:#55443a;font-size:clamp(.95rem,2vw,1.08rem);line-height:1.8}
+.word-example{max-width:650px;margin:20px auto 0;padding:15px 18px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:#fbf4e9;text-align:left;color:#6c5545;font:italic 1rem/1.75 var(--serif)}
+.word-example strong{display:block;margin-bottom:3px;color:#9a6138;font:800 .65rem var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.word-detail{max-width:650px;margin:17px auto 0;color:#79665a;font-size:.83rem;line-height:1.75}
+.word-detail strong{color:var(--terracotta)}
+.word-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}
+.word-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border:1px solid #d9bba7;border-radius:999px;background:#fffdfa;color:var(--terracotta);font:800 .76rem var(--sans);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.word-actions button.primary{background:var(--accent);border-color:var(--accent);color:white}
+.word-actions button:hover{transform:translateY(-2px);background:#f8eee5;border-color:var(--accent)}
+.word-actions button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.word-actions button:focus-visible{outline:3px solid #c85a3266;outline-offset:3px}
+.word-feedback{min-height:1.3em;margin:12px 0 0;text-align:center;color:#8b7565;font-size:.72rem}
+.word-source{margin:7px auto 0;text-align:center;color:#8b7565;font-size:.68rem}
+.word-source a{color:var(--accent);font-weight:700;text-decoration:none}
+.word-source a:hover{text-decoration:underline}
+@media(max-width:520px){.word-section{margin:36px auto 42px;padding:24px 16px}.word-card{padding:22px 16px}.word-actions{display:grid;grid-template-columns:1fr 1fr}.word-actions button{padding:10px 9px}.word-actions button.primary{grid-column:1/-1}}
+
+
 /* Você sabia? — pequenas descobertas com fontes para continuar aprendendo. */
 .facts-section{max-width:1040px;margin:46px auto 52px}
 .facts-heading{text-align:center;margin:0 auto 22px;max-width:680px}
@@ -161,6 +192,30 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
     </div>
   </div>
   <p id="daily-feedback" class="daily-date" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+</section>
+
+
+<section class="word-section" id="palavra-do-dia" aria-labelledby="word-title">
+  <div class="word-top">
+    <span class="word-kicker">✦ Um convite à descoberta</span>
+    <h2 id="word-title">Palavra do Dia</h2>
+    <p>Uma palavra nova, um significado para levar com você.</p>
+  </div>
+  <article class="word-card" aria-live="polite" aria-atomic="true">
+    <span class="word-date" id="word-date"></span>
+    <span class="word-letter" id="word-letter" aria-hidden="true">A</span>
+    <h3 class="word-name" id="word-name">Alento</h3>
+    <span class="word-class" id="word-class">substantivo masculino</span>
+    <p class="word-definition" id="word-definition">Aquilo que conforta, anima ou devolve forças; estímulo, consolo.</p>
+    <p class="word-example" id="word-example"><strong>Na prática</strong>Uma conversa acolhedora pode ser um alento em um dia difícil.</p>
+    <p class="word-detail" id="word-detail"><strong>Para guardar:</strong> Alento é aquela ajuda que chega e nos dá fôlego para continuar.</p>
+    <div class="word-actions">
+      <button type="button" class="primary" id="word-copy">▢ Copiar palavra</button>
+      <button type="button" id="word-share">↗ Compartilhar</button>
+    </div>
+    <p class="word-feedback" id="word-feedback" role="status" aria-live="polite"></p>
+  </article>
+  <p class="word-source">Significados resumidos em linguagem simples. Para aprofundar, consulte o <a href="https://dicionario.priberam.org/" target="_blank" rel="noopener noreferrer">Dicionário Priberam ↗</a>.</p>
 </section>
 
 
@@ -239,6 +294,63 @@ function iniciarFraseDoDia() {
  const texto=()=>item.frase+"\n\n"+item.reflexao+"\n\nMensagem autoral • Estante que Acolhe\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
  copiar.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());feedback.textContent="Frase e reflexão copiadas!";}catch(e){feedback.textContent="Não foi possível copiar automaticamente neste navegador.";}});
  compartilhar.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Frase do Dia • Estante que Acolhe",text:texto()});}else if(navigator.clipboard){await navigator.clipboard.writeText(texto());feedback.textContent="Texto copiado para você compartilhar.";}else{feedback.textContent="Use a opção Copiar para compartilhar esta mensagem.";}}catch(e){if(e&&e.name!=="AbortError")feedback.textContent="Não foi possível compartilhar neste navegador."; }});
+}
+
+
+const palavrasDoDia = [
+ {palavra:"Acolhimento",classe:"substantivo masculino",significado:"Ato de receber alguém com atenção, respeito, cuidado e disposição para ouvir.",exemplo:"O acolhimento começa quando alguém encontra espaço para ser ouvido sem julgamento.",detalhe:"Mais do que receber, acolher é fazer com que a outra pessoa se sinta respeitada e considerada."},
+ {palavra:"Alento",classe:"substantivo masculino",significado:"Aquilo que conforta, anima ou devolve forças; estímulo ou consolo.",exemplo:"Uma conversa acolhedora pode ser um alento em um dia difícil.",detalhe:"É aquela ajuda que chega e nos dá fôlego para continuar."},
+ {palavra:"Epifania",classe:"substantivo feminino",significado:"Compreensão repentina e marcante; momento em que algo se revela com clareza.",exemplo:"Ao reler o capítulo, teve uma epifania sobre o sentido da história.",detalhe:"A palavra também é usada para nomear uma descoberta interior, não apenas uma revelação religiosa."},
+ {palavra:"Serendipidade",classe:"substantivo feminino",significado:"Descoberta feliz ou valiosa que acontece por acaso, enquanto se procurava ou fazia outra coisa.",exemplo:"Encontrar aquele livro por acaso foi uma serendipidade.",detalhe:"Não é simplesmente sorte: costuma envolver atenção para reconhecer o valor de um encontro inesperado."},
+ {palavra:"Resiliência",classe:"substantivo feminino",significado:"Capacidade de se adaptar e se reorganizar diante de dificuldades ou mudanças.",exemplo:"Com apoio e tempo, ela encontrou maneiras de seguir em frente com resiliência.",detalhe:"Ser resiliente não significa não sofrer; significa poder construir recursos para atravessar situações difíceis."},
+ {palavra:"Saudade",classe:"substantivo feminino",significado:"Sentimento de falta ou lembrança afetuosa de alguém, de algo ou de um tempo vivido.",exemplo:"A fotografia despertou saudade das tardes em família.",detalhe:"É uma palavra muito presente na cultura de língua portuguesa e pode reunir carinho, ausência e memória."},
+ {palavra:"Ímpeto",classe:"substantivo masculino",significado:"Impulso intenso; força ou energia com que alguém age.",exemplo:"No ímpeto de responder, respirou fundo e decidiu pensar melhor.",detalhe:"A palavra pode indicar entusiasmo, mas também uma ação precipitada, dependendo do contexto."},
+ {palavra:"Contemplar",classe:"verbo",significado:"Observar atentamente; admirar ou refletir sobre algo com calma.",exemplo:"Antes de entrar, parou para contemplar o céu no fim da tarde.",detalhe:"Contemplar é mais do que olhar rapidamente: envolve atenção e presença."},
+ {palavra:"Efêmero",classe:"adjetivo",significado:"Que dura pouco tempo; passageiro ou temporário.",exemplo:"A beleza efêmera das flores tornou o jardim ainda mais especial.",detalhe:"A palavra lembra que algumas experiências são breves e, ainda assim, podem ter grande valor."},
+ {palavra:"Perspicácia",classe:"substantivo feminino",significado:"Faculdade de perceber ou compreender com rapidez e clareza; agudeza de compreensão.",exemplo:"Com perspicácia, percebeu um detalhe que havia passado despercebido.",detalhe:"Não é apenas inteligência: envolve observar nuances e ligar informações."},
+ {palavra:"Eloquente",classe:"adjetivo",significado:"Que se expressa com clareza e força; que comunica de modo convincente.",exemplo:"Seu gesto foi mais eloquente do que qualquer discurso.",detalhe:"Também pode descrever algo que, mesmo sem palavras, transmite uma mensagem evidente."},
+ {palavra:"Idiossincrasia",classe:"substantivo feminino",significado:"Característica particular, maneira própria de pensar, sentir ou agir.",exemplo:"Organizar os livros por cor era uma idiossincrasia daquele leitor.",detalhe:"A palavra costuma nomear particularidades individuais, inclusive hábitos e preferências peculiares."},
+ {palavra:"Inexorável",classe:"adjetivo",significado:"Que não se pode evitar, impedir ou abrandar; implacável.",exemplo:"O tempo segue seu curso inexorável.",detalhe:"É uma palavra de tom forte, frequentemente usada para destacar algo inevitável."},
+ {palavra:"Benevolência",classe:"substantivo feminino",significado:"Disposição para fazer o bem; bondade e compreensão em relação aos outros.",exemplo:"A benevolência com que recebeu o visitante tornou a conversa mais leve.",detalhe:"Não significa concordar com tudo, mas agir com boa vontade e humanidade."},
+ {palavra:"Tergiversar",classe:"verbo",significado:"Evitar responder diretamente; usar rodeios ou mudar de assunto para escapar de uma questão.",exemplo:"Quando perguntaram sobre o atraso, ele preferiu tergiversar.",detalhe:"É um verbo útil para descrever respostas evasivas ou pouco objetivas."},
+ {palavra:"Taciturno",classe:"adjetivo",significado:"Que fala pouco; calado, reservado ou de aparência melancólica.",exemplo:"Naquela manhã, permaneceu taciturno durante todo o caminho.",detalhe:"Descreve um comportamento ou estado, mas não revela por si só o motivo do silêncio."},
+ {palavra:"Verossímil",classe:"adjetivo",significado:"Que parece verdadeiro ou possível; que tem aparência de verdade.",exemplo:"A autora criou uma personagem tão verossímil que parecia real.",detalhe:"Na literatura, uma situação não precisa ter acontecido de verdade para ser verossímil."},
+ {palavra:"Ímpar",classe:"adjetivo",significado:"Que não tem par; singular, incomum ou extraordinário.",exemplo:"A biblioteca oferece uma oportunidade ímpar de descobrir novos autores.",detalhe:"Além do sentido matemático de número não divisível por dois, também significa algo singular."},
+ {palavra:"Candura",classe:"substantivo feminino",significado:"Qualidade de quem demonstra simplicidade, sinceridade ou pureza de intenção.",exemplo:"A candura da criança apareceu em sua pergunta espontânea.",detalhe:"Pode transmitir delicadeza e sinceridade, mas não deve ser confundida com falta de inteligência."},
+ {palavra:"Quimera",classe:"substantivo feminino",significado:"Fantasia ou projeto imaginário, muitas vezes difícil ou impossível de realizar.",exemplo:"Sem planejamento, a promessa parecia uma quimera distante.",detalhe:"Na mitologia grega, Quimera era um ser fantástico; por isso a palavra também ganhou sentido de ilusão."},
+ {palavra:"Parcimônia",classe:"substantivo feminino",significado:"Moderação no uso de recursos; economia, sobriedade ou cautela.",exemplo:"Usou os recursos com parcimônia para que não faltassem depois.",detalhe:"É uma boa palavra para falar de equilíbrio, evitando excessos."},
+ {palavra:"Frugal",classe:"adjetivo",significado:"Simples e moderado, especialmente em relação à alimentação, aos gastos ou ao modo de viver.",exemplo:"Preparou um jantar frugal, mas cheio de carinho.",detalhe:"Frugal não quer dizer necessariamente pobre ou sem graça: destaca a simplicidade e a moderação."},
+ {palavra:"Prolixo",classe:"adjetivo",significado:"Que se estende demais ao falar ou escrever; excessivamente longo ou detalhado.",exemplo:"O relatório ficou prolixo e poderia ser mais direto.",detalhe:"É o oposto de conciso. Em muitos textos, cortar excessos melhora a clareza."},
+ {palavra:"Conciso",classe:"adjetivo",significado:"Que expressa muito com poucas palavras; breve e claro.",exemplo:"A explicação foi concisa, mas respondeu a todas as dúvidas.",detalhe:"Ser conciso não é deixar informações importantes de fora, e sim evitar o que não acrescenta."},
+ {palavra:"Diligência",classe:"substantivo feminino",significado:"Cuidado, atenção e empenho na realização de uma tarefa; zelo.",exemplo:"A equipe conduziu o trabalho com diligência e responsabilidade.",detalhe:"Em contextos jurídicos e administrativos, a palavra também pode designar uma providência ou investigação."},
+ {palavra:"Equidade",classe:"substantivo feminino",significado:"Princípio de justiça que considera as diferenças e necessidades de cada pessoa para buscar tratamento justo.",exemplo:"A equidade procura oferecer condições adequadas para que todos tenham oportunidades reais.",detalhe:"Igualdade é oferecer o mesmo; equidade considera o que é necessário para alcançar justiça."},
+ {palavra:"Alteridade",classe:"substantivo feminino",significado:"Reconhecimento do outro como alguém diferente de nós, com experiências e perspectivas próprias.",exemplo:"A leitura de outras culturas pode ampliar nossa alteridade.",detalhe:"A ideia convida a respeitar diferenças sem tentar transformar o outro em uma cópia de nós."},
+ {palavra:"Reminiscência",classe:"substantivo feminino",significado:"Lembrança vaga ou fragmento de uma experiência passada que retorna à memória.",exemplo:"O cheiro do café trouxe reminiscências da casa dos avós.",detalhe:"É uma palavra frequente em textos literários para falar de memórias que reaparecem."},
+ {palavra:"Inefável",classe:"adjetivo",significado:"Tão extraordinário, intenso ou delicado que é difícil expressar em palavras.",exemplo:"Descreveu como inefável a emoção de reencontrar a família.",detalhe:"A palavra não quer dizer que nada possa ser dito, mas que a linguagem parece insuficiente."},
+ {palavra:"Apaziguar",classe:"verbo",significado:"Acalmar uma situação, reduzir conflitos ou restabelecer a paz.",exemplo:"Uma conversa honesta ajudou a apaziguar os ânimos.",detalhe:"Apaziguar não é esconder um problema: pode ser o primeiro passo para enfrentá-lo sem agressividade."},
+ {palavra:"Auspicioso",classe:"adjetivo",significado:"Que indica ou promete bons resultados; favorável, promissor.",exemplo:"O início do projeto foi auspicioso e trouxe novas possibilidades.",detalhe:"É uma palavra de tom positivo, usada para falar de sinais ou circunstâncias favoráveis."}
+];
+function iniciarPalavraDoDia() {
+ const nome=document.getElementById("word-name"), letra=document.getElementById("word-letter");
+ const classe=document.getElementById("word-class"), significado=document.getElementById("word-definition");
+ const exemplo=document.getElementById("word-example"), detalhe=document.getElementById("word-detail");
+ const dataEl=document.getElementById("word-date"), copiar=document.getElementById("word-copy");
+ const compartilhar=document.getElementById("word-share"), feedback=document.getElementById("word-feedback");
+ if(!nome||!letra||!classe||!significado||!exemplo||!detalhe||!dataEl||!copiar||!compartilhar||!feedback)return;
+ const agora=new Date(), inicio=new Date(agora.getFullYear(),0,0);
+ const dia=Math.floor((agora-inicio)/86400000), item=palavrasDoDia[(dia-1)%palavrasDoDia.length];
+ nome.textContent=item.palavra; letra.textContent=item.palavra.charAt(0).toLocaleUpperCase("pt-BR");
+ classe.textContent=item.classe; significado.textContent=item.significado;
+ exemplo.replaceChildren();
+ const rotulo=document.createElement("strong"); rotulo.textContent="Na prática";
+ exemplo.append(rotulo,document.createTextNode(item.exemplo));
+ detalhe.replaceChildren();
+ const destaque=document.createElement("strong"); destaque.textContent="Para guardar: ";
+ detalhe.append(destaque,document.createTextNode(item.detalhe));
+ dataEl.textContent="PALAVRA DE "+agora.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).toLocaleUpperCase("pt-BR");
+ const texto=()=>item.palavra+" — "+item.classe+"\n\nSignificado: "+item.significado+"\n\nExemplo: "+item.exemplo+"\n\nPara guardar: "+item.detalhe+"\n\nPalavra do Dia • Estante que Acolhe\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
+ copiar.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());feedback.textContent="Palavra e significado copiados!";}catch(e){feedback.textContent="Não foi possível copiar automaticamente neste navegador.";}});
+ compartilhar.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Palavra do Dia • Estante que Acolhe",text:texto()});}else if(navigator.clipboard){await navigator.clipboard.writeText(texto());feedback.textContent="Texto copiado para você compartilhar.";}else{feedback.textContent="Use a opção Copiar para compartilhar esta palavra.";}}catch(e){if(e&&e.name!=="AbortError")feedback.textContent="Não foi possível compartilhar neste navegador."; }});
 }
 
 function normalizar(valor) {
@@ -346,9 +458,10 @@ function iniciarAcervo() {
   renderizar();
 }
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", function () { iniciarAcervo(); iniciarFraseDoDia(); });
+  document.addEventListener("DOMContentLoaded", function () { iniciarAcervo(); iniciarFraseDoDia(); iniciarPalavraDoDia(); });
 } else {
   iniciarAcervo();
   iniciarFraseDoDia();
+  iniciarPalavraDoDia();
 }
 </script></body></html>
