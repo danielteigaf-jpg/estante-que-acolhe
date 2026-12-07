@@ -192,7 +192,7 @@ function iniciarFraseDoDia() {
  const dia=Math.floor((agora-inicio)/86400000), item=mensagensDoDia[(dia-1)%mensagensDoDia.length];
  frase.textContent="“"+item.frase+"”"; reflexao.textContent=item.reflexao;
  dataEl.textContent=agora.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).toUpperCase();
- const texto=()=>item.frase+"\\n\\n"+item.reflexao+"\\n\\nMensagem autoral • Estante que Acolhe\\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
+ const texto=()=>item.frase+"\n\n"+item.reflexao+"\n\nMensagem autoral • Estante que Acolhe\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
  copiar.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());feedback.textContent="Frase e reflexão copiadas!";}catch(e){feedback.textContent="Não foi possível copiar automaticamente neste navegador.";}});
  compartilhar.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Frase do Dia • Estante que Acolhe",text:texto()});}else if(navigator.clipboard){await navigator.clipboard.writeText(texto());feedback.textContent="Texto copiado para você compartilhar.";}else{feedback.textContent="Use a opção Copiar para compartilhar esta mensagem.";}}catch(e){if(e&&e.name!=="AbortError")feedback.textContent="Não foi possível compartilhar neste navegador."; }});
 }
