@@ -155,6 +155,12 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 @media(max-width:620px){.featured{grid-template-columns:1fr;padding:21px 20px;gap:14px}.featured-link{justify-self:start}.featured:after{right:4%;top:-45px}}
 @media(max-width:480px){.hero{padding:44px 0 62px}.intro{padding:17px;gap:12px}.intro-icon{flex-basis:38px;height:38px}.section-head{align-items:flex-start;flex-direction:column;margin-top:35px}.cover-wrap{height:218px;padding:16px 25px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.info{padding:16px}.actions a{min-height:47px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Convite editorial para a área de autores independentes. */
+.authors-invite{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:27px 0 34px;padding:23px 26px;border:1px solid #e6d5c3;border-radius:19px;background:linear-gradient(115deg,#fffdf9,#f3e8dc);box-shadow:0 10px 28px #3d251e0b}
+.authors-invite h2{margin:0 0 5px;font:600 clamp(1.35rem,3vw,1.8rem)/1.2 var(--serif);color:var(--wine)}
+.authors-invite p{max-width:680px;margin:0;color:var(--muted);font-size:.86rem}
+@media(max-width:560px){.authors-invite{grid-template-columns:1fr;padding:20px}.authors-invite .featured-link{justify-self:start}}
 </style></head>
 <body>
 <header class="hero"><div class="wrap hero-inner"><span class="eyebrow">✦ Biblioteca digital comunitária</span><h1>Estante que Acolhe</h1><p class="subtitle">Um espaço de leitura, conhecimento e acolhimento.</p><p class="welcome">“Enquanto espera, permita-se viajar por uma história.”</p>
@@ -162,6 +168,14 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 <main class="wrap">
 <section class="featured" aria-labelledby="featured-title"><div class="featured-copy"><span class="featured-kicker">✦ Sugestão para a sua espera</span><h2 id="featured-title">Uma leitura breve, uma viagem inteira</h2><p><strong>A Metamorfose</strong>, de Franz Kafka — uma narrativa curta e inesquecível sobre identidade, família e pertencimento. Abra o clássico e deixe a imaginação levar você para outro lugar.</p></div><a class="featured-link" href="pdfs/a-metamorfose.pdf" target="_blank" rel="noopener">↗ Ler agora</a></section>
 <section class="intro"><div class="intro-icon" aria-hidden="true">♡</div><div><h2>Uma pausa que pode abrir novos mundos</h2><p>Este espaço é <strong>100% gratuito</strong> e foi criado para incentivar a leitura e tornar mais leve o tempo de espera no <strong>Pronto Atendimento Pozzobon, em Votuporanga/SP</strong>. Escolha uma obra, acomode-se e aproveite a leitura.</p></div></section>
+<section class="authors-invite" aria-labelledby="authors-invite-title">
+  <div class="authors-invite-copy">
+    <span class="featured-kicker">✦ Novas vozes, novas histórias</span>
+    <h2 id="authors-invite-title">Conheça autores independentes</h2>
+    <p>Além dos clássicos, há muitas histórias contemporâneas esperando para encontrar seus leitores. Descubra escritores e conheça suas obras.</p>
+  </div>
+  <a class="featured-link" href="autores.html">Explorar autores <span aria-hidden="true">→</span></a>
+</section>
 <section aria-labelledby="acervo-title"><div class="section-head"><div><h2 id="acervo-title">Encontre sua próxima leitura</h2><p>Clássicos para descobrir, revisitar e compartilhar.</p></div><div class="count" id="contador" aria-live="polite">0 obras disponíveis</div></div>
 <div class="search"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar por título ou autor..." aria-label="Buscar por título ou autor"></div>
 <nav class="filters" id="filtros" aria-label="Filtrar por categoria">
