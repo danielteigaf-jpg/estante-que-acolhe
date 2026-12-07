@@ -58,7 +58,7 @@ main{padding:46px 0 75px}
 .footer a{color:var(--terracotta);font-weight:700;text-decoration:none}
 @media(max-width:700px){.book-feature{grid-template-columns:1fr;gap:12px}.cover-stage{min-height:0;padding:5px 0 15px}.cover{width:min(58%,225px)}.book-copy{padding:0 2px}.author{grid-template-columns:1fr}.eyebrow{margin-top:37px}main{padding-top:34px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+.content-warning{margin-top:28px;padding:clamp(22px,4vw,32px);border:1px solid #dfc6aa;border-radius:18px;background:#fff9f1;box-shadow:0 10px 26px #3d251e0a}.warning-label{display:inline-flex;align-items:center;gap:8px;color:#9a512f;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.content-warning h3{margin:8px 0;color:var(--wine);font-size:1.45rem}.content-warning p{margin:8px 0;color:#665449;font-size:.87rem;line-height:1.8}.age-check{display:flex;align-items:flex-start;gap:11px;margin-top:18px;padding:15px;border:1px solid #e6d7c7;border-radius:12px;background:#fffdfa;color:#4d3b31;font-size:.84rem;cursor:pointer}.age-check input{width:19px;height:19px;flex:0 0 19px;margin:2px 0 0;accent-color:var(--accent)}.pdf-access{margin-top:17px}.pdf-access a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border-radius:11px;background:var(--accent);color:#fff;text-decoration:none;font-size:.8rem;font-weight:800}.pdf-access a:hover{background:#a84622}.pdf-access[hidden]{display:none}.access-help{font-size:.73rem!important;color:#887467!important;margin-top:9px!important}</style>
 </head>
 <body>
 <header class="hero">
@@ -78,14 +78,14 @@ main{padding:46px 0 75px}
 
   <article class="book-feature" aria-labelledby="book-title">
     <div class="cover-stage">
-      <img class="cover" src="capa-quando-tudo-mata.svg" alt="Capa do livro Quando Tudo Mata, de Daniel Ferreira">
+      <img class="cover" src="capas/quando-tudo-mata-capa.jpg" alt="Capa do livro Quando Tudo Mata, de Daniel Ferreira">
     </div>
     <div class="book-copy">
       <span class="label">✦ Ficção psicológica</span>
       <h2 id="book-title">Quando Tudo Mata</h2>
       <p class="byline">Por <strong>Daniel Ferreira</strong></p>
       <div class="rule"></div>
-      <p class="synopsis">Fábio acredita ter encontrado um amor capaz de preencher seus vazios. Aos poucos, porém, o afeto dá lugar ao controle, à culpa e ao isolamento. Enquanto tenta compreender o que está vivendo, ele percebe o quanto é possível se perder dentro de uma relação — e o quanto pode ser difícil reconhecer a própria identidade depois disso. Uma narrativa intimista sobre dependência emocional, manipulação e os limites entre amar alguém e deixar de ser quem se é.</p>
+      <p class="synopsis">Fábio só queria ser amado. Mas, quando o amor se transforma em controle, o carinho em manipulação e o silêncio em sofrimento, até mesmo a própria identidade começa a desaparecer.<br><br>Entre a dependência emocional e a solidão, ele descobrirá que algumas das maiores dores não deixam marcas visíveis.<br><br><strong>E quando amar alguém significa perder a si mesmo, o que ainda resta para salvar?</strong></p>
       <div class="meta">
         <span>Drama psicológico</span>
         <span>76 páginas</span>
@@ -99,6 +99,7 @@ main{padding:46px 0 75px}
     </div>
   </article>
 
+  <section class="content-warning" aria-labelledby="warning-title"><span class="warning-label">✦ Antes de começar</span><h3 id="warning-title">Aviso de conteúdo sensível</h3><p>Esta obra aborda manipulação psicológica, dependência emocional, controle em relacionamentos, isolamento, sofrimento intenso e temas relacionados à morte. A narrativa contém passagens emocionalmente difíceis e um desfecho bastante pesado.</p><p><strong>Recomendação editorial: 16 anos ou mais.</strong> Esta é uma orientação de leitura da Estante que Acolhe, não uma classificação indicativa oficial nem um mecanismo de verificação de idade.</p><label class="age-check"><input id="age-confirm" type="checkbox"><span>Confirmo que tenho 16 anos ou mais e que li o aviso sobre os temas abordados nesta obra.</span></label><div class="pdf-access" id="pdf-access" hidden><a href="pdfs/quando-tudo-mata.pdf" target="_blank" rel="noopener">↗ Ler o livro gratuitamente (PDF)</a><p class="access-help">O livro será aberto em uma nova aba. Não solicitamos data de nascimento nem outros dados pessoais.</p></div></section>
   <section class="author" id="sobre-autor" aria-label="Sobre o autor e a obra">
     <div class="panel">
       <span class="kicker">Sobre o autor</span>
@@ -117,5 +118,6 @@ main{padding:46px 0 75px}
   <p>Estante que Acolhe · Um espaço de leitura, conhecimento e acolhimento.</p>
   <a href="index.html">Voltar à página inicial</a>
 </footer>
+<script>(function(){const confirmacao=document.getElementById('age-confirm');const acesso=document.getElementById('pdf-access');if(confirmacao&&acesso){confirmacao.addEventListener('change',function(){acesso.hidden=!confirmacao.checked;if(confirmacao.checked)acesso.scrollIntoView({behavior:'smooth',block:'nearest'});});}})();</script>
 </body>
 </html>
