@@ -220,7 +220,7 @@ function renderizarMinhaEstante(){
     const seletor=document.createElement("select");seletor.setAttribute("aria-label","Alterar status de "+livro.titulo);
     STATUS_ESTANTE.forEach(function(status){const op=document.createElement("option");op.value=status;op.textContent=status;seletor.appendChild(op);});
     seletor.value=minhaEstante[livro.titulo];
-    seletor.addEventListener("change",function(){minhaEstante[livro.titulo]=seletor.value;salvarMinhaEstante();renderizarMinhaEstante();});
+    seletor.addEventListener("change",function(){minhaEstante[livro.titulo]=seletor.value;salvarMinhaEstante();renderizarMinhaEstante();renderizarCartoesAtualizados();});
     const remover=document.createElement("button");remover.type="button";remover.className="shelf-remove";remover.textContent="×";remover.setAttribute("aria-label","Remover "+livro.titulo+" da minha estante");
     remover.addEventListener("click",function(){delete minhaEstante[livro.titulo];salvarMinhaEstante();renderizarMinhaEstante();const busca=document.getElementById("busca");if(busca)renderizarCartoesAtualizados();});
     acoes.append(seletor,remover);item.append(dados,acoes);lista.appendChild(item);
