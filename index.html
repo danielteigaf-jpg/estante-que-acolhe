@@ -83,79 +83,6 @@ main{padding-bottom:64px}
 .download:hover{background:#f8eee5;border-color:var(--accent)}
 .empty{display:none;margin-top:22px;padding:32px 20px;text-align:center;color:var(--muted);background:#fffdfa;border:1px dashed #ddcbb9;border-radius:16px}
 .empty strong{display:block;color:var(--ink);font:600 1.2rem var(--serif)}
-/* Frase do dia: um intervalo acolhedor entre a apresentação e o acervo. */
-.daily-quote{position:relative;isolation:isolate;overflow:hidden;max-width:940px;margin:42px auto 48px;padding:clamp(27px,5vw,48px);border:1px solid #e4d2bf;border-radius:24px;background:radial-gradient(circle at 92% 8%,#e7cba94d 0,transparent 29%),linear-gradient(135deg,#fffdf8 0%,#f4e8da 100%);box-shadow:0 18px 42px #3d251e12;text-align:center}
-.daily-quote:before{content:"";position:absolute;inset:11px;border:1px solid #d9c3ad80;border-radius:17px;pointer-events:none}
-.daily-quote:after{content:"“";position:absolute;z-index:-1;right:7%;top:-54px;font:220px/1 var(--serif);color:#c85a3212}
-.daily-label{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.daily-label span:first-child{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #d99b5222}
-.daily-quote blockquote{position:relative;max-width:760px;margin:22px auto 16px;color:var(--wine);font:600 clamp(1.55rem,4vw,2.35rem)/1.35 var(--serif);letter-spacing:-.025em}
-.daily-reflection{max-width:680px;margin:0 auto;color:#705d51;font-size:.94rem;line-height:1.85}
-.daily-meta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;margin-top:26px;padding-top:19px;border-top:1px solid #dfcbb7}
-.daily-signature{display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap}
-.daily-date{display:block;color:#8b7565;font-size:.7rem;font-weight:700;letter-spacing:.08em}
-.daily-credit{display:block;color:#8b5a37;font:600 .75rem var(--serif);letter-spacing:.025em}
-.daily-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-.daily-actions button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:9px 14px;border:1px solid #d9bba7;border-radius:999px;background:#fffdfa;color:var(--terracotta);font:700 .75rem var(--sans);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.daily-actions button:hover{background:#f8eee5;border-color:var(--accent);transform:translateY(-1px)}
-.daily-actions button:focus-visible{outline:3px solid #c85a3266;outline-offset:2px}
-@media(max-width:520px){.daily-quote{margin:32px auto 38px;padding:27px 21px}.daily-quote:before{inset:8px}.daily-signature{flex-direction:column;gap:7px}.daily-actions{width:100%}.daily-actions button{flex:1;justify-content:center}}
-
-
-/* Palavra do Dia — um pequeno encontro diário com a língua portuguesa. */
-.word-section{position:relative;isolation:isolate;overflow:hidden;max-width:1040px;margin:48px auto 54px;padding:clamp(25px,5vw,43px);border:1px solid #e3d0bb;border-radius:25px;background:radial-gradient(circle at 8% 90%,#d99b5220 0,transparent 28%),linear-gradient(125deg,#f2e6d8 0%,#fffdf8 52%,#f7eee4 100%);box-shadow:0 18px 42px #3d251e12}
-.word-section:before{content:"";position:absolute;z-index:-1;right:-40px;top:-82px;width:250px;height:250px;border:1px solid #c18a5a35;border-radius:50%;box-shadow:0 0 0 22px #c18a5a0b,0 0 0 46px #c18a5a08}
-.word-top{text-align:center;position:relative}
-.word-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-.word-kicker:before,.word-kicker:after{content:"";width:25px;height:1px;background:#c99a70}
-.word-top h2{margin:8px 0 4px;color:var(--wine);font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.03em}
-.word-top p{margin:0;color:var(--muted);font-size:.88rem}
-.word-card{position:relative;max-width:780px;margin:25px auto 0;padding:clamp(23px,4vw,36px);border:1px solid #e8d9c9;border-radius:19px;background:#fffdfaee;box-shadow:0 10px 28px #3d251e0c;text-align:center}
-.word-date{display:inline-block;padding:6px 11px;border-radius:99px;background:#f5eadc;color:#8a5937;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.word-letter{display:block;margin:12px auto -3px;color:#d9b58e;font:700 clamp(2.4rem,7vw,4.1rem)/1 var(--serif);opacity:.75}
-.word-name{margin:0;color:var(--wine);font:700 clamp(2.2rem,6vw,3.55rem)/1.13 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
-.word-class{display:inline-block;margin:12px 0 17px;padding:5px 11px;border:1px solid #e5d2bf;border-radius:99px;color:#89502f;font-size:.7rem;font-weight:800}
-.word-definition{max-width:650px;margin:0 auto;color:#55443a;font-size:clamp(.95rem,2vw,1.08rem);line-height:1.8}
-.word-example{max-width:650px;margin:20px auto 0;padding:15px 18px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:#fbf4e9;text-align:left;color:#6c5545;font:italic 1rem/1.75 var(--serif)}
-.word-example strong{display:block;margin-bottom:3px;color:#9a6138;font:800 .65rem var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.word-detail{max-width:650px;margin:17px auto 0;color:#79665a;font-size:.83rem;line-height:1.75}
-.word-detail strong{color:var(--terracotta)}
-.word-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}
-.word-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 17px;border:1px solid #d9bba7;border-radius:999px;background:#fffdfa;color:var(--terracotta);font:800 .76rem var(--sans);cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.word-actions button.primary{background:var(--accent);border-color:var(--accent);color:white}
-.word-actions button:hover{transform:translateY(-2px);background:#f8eee5;border-color:var(--accent)}
-.word-actions button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-.word-actions button:focus-visible{outline:3px solid #c85a3266;outline-offset:3px}
-.word-feedback{min-height:1.3em;margin:12px 0 0;text-align:center;color:#8b7565;font-size:.72rem}
-.word-source{margin:7px auto 0;text-align:center;color:#8b7565;font-size:.68rem}
-.word-source a{color:var(--accent);font-weight:700;text-decoration:none}
-.word-source a:hover{text-decoration:underline}
-@media(max-width:520px){.word-section{margin:36px auto 42px;padding:24px 16px}.word-card{padding:22px 16px}.word-actions{display:grid;grid-template-columns:1fr 1fr}.word-actions button{padding:10px 9px}.word-actions button.primary{grid-column:1/-1}}
-
-
-/* Você sabia? — pequenas descobertas com fontes para continuar aprendendo. */
-.facts-section{max-width:1040px;margin:46px auto 52px}
-.facts-heading{text-align:center;margin:0 auto 22px;max-width:680px}
-.facts-kicker{display:block;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-.facts-heading h2{font-size:clamp(1.75rem,4vw,2.35rem);margin:7px 0 5px;color:var(--wine)}
-.facts-heading p{margin:0;color:var(--muted);font-size:.9rem}
-.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:15px}
-.fact-card{display:flex;flex-direction:column;min-height:220px;padding:21px;background:#fffdfa;border:1px solid var(--line);border-radius:17px;box-shadow:0 7px 22px #3d251e0a}
-.fact-category{align-self:flex-start;padding:5px 9px;border-radius:99px;background:#f5eadc;color:#89502f;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.fact-card h3{font-size:1.12rem;line-height:1.3;margin:14px 0 8px;color:var(--wine)}
-.fact-card p{margin:0 0 16px;color:#6d5c51;font-size:.82rem;line-height:1.7}
-.fact-source{margin-top:auto;align-self:flex-start;color:var(--accent);font-size:.75rem;font-weight:800;text-decoration:none;border-bottom:1px solid #c85a3255;padding-bottom:2px}
-.fact-source:hover{color:var(--accent-hover);border-color:currentColor}
-.fact-note{margin:15px 0 0;text-align:center;color:#8b7565;font-size:.7rem}
-@media(max-width:480px){.facts-section{margin:36px auto 42px}.fact-card{min-height:0}}
-
-footer{padding:31px 0 36px;color:#f8e9dc;background:#34231e;text-align:center}
-footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:800px;margin:11px auto 0!important;color:#d8c2b3;font-size:.71rem}
-@media(min-width:700px){.hero{padding:75px 0 91px}.intro{padding:25px 28px}.cover-wrap{height:258px}.featured{padding:28px 32px}}
-@media(max-width:620px){.featured{grid-template-columns:1fr;padding:21px 20px;gap:14px}.featured-link{justify-self:start}.featured:after{right:4%;top:-45px}}
-@media(max-width:480px){.hero{padding:44px 0 62px}.intro{padding:17px;gap:12px}.intro-icon{flex-basis:38px;height:38px}.section-head{align-items:flex-start;flex-direction:column;margin-top:35px}.cover-wrap{height:218px;padding:16px 25px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.info{padding:16px}.actions a{min-height:47px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
 /* Convite editorial para a área de autores independentes. */
 .authors-invite{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:27px 0 34px;padding:23px 26px;border:1px solid #e6d5c3;border-radius:19px;background:linear-gradient(115deg,#fffdf9,#f3e8dc);box-shadow:0 10px 28px #3d251e0b}
 .authors-invite h2{margin:0 0 5px;font:600 clamp(1.35rem,3vw,1.8rem)/1.2 var(--serif);color:var(--wine)}
@@ -191,83 +118,6 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
 <button class="filter" data-categoria="Literatura Infantil" aria-pressed="false">Literatura Infantil</button>
 </nav><div class="grid" id="acervo" aria-live="polite"></div><div class="empty" id="sem-resultados"><strong>Nenhuma leitura encontrada por aqui.</strong>Que tal tentar outro título, autor ou categoria?</div></section>
 
-<section class="daily-quote" aria-labelledby="daily-title">
-  <div class="daily-label"><span aria-hidden="true"></span><span id="daily-title">Uma frase para hoje</span></div>
-  <blockquote id="daily-text">Você não precisa ter todas as respostas para dar o próximo passo.</blockquote>
-  <p class="daily-reflection" id="daily-reflection">Às vezes, a coragem é continuar com cuidado, mesmo diante das dúvidas.</p>
-  <div class="daily-meta">
-    <div class="daily-signature">
-      <span class="daily-date" id="daily-date"></span>
-      <span class="daily-credit">Palavras autorais • Estante que Acolhe</span>
-    </div>
-    <div class="daily-actions">
-      <button type="button" id="copiar-frase" aria-label="Copiar frase e reflexão">▢ Copiar</button>
-      <button type="button" id="compartilhar-frase">↗ Compartilhar</button>
-    </div>
-  </div>
-  <p id="daily-feedback" class="daily-date" role="status" aria-live="polite" style="margin:10px 0 0"></p>
-</section>
-
-
-<section class="word-section" id="palavra-do-dia" aria-labelledby="word-title">
-  <div class="word-top">
-    <span class="word-kicker">✦ Um convite à descoberta</span>
-    <h2 id="word-title">Palavra do Dia</h2>
-    <p>Uma palavra nova, um significado para levar com você.</p>
-  </div>
-  <article class="word-card" aria-live="polite" aria-atomic="true">
-    <span class="word-date" id="word-date"></span>
-    <span class="word-letter" id="word-letter" aria-hidden="true">A</span>
-    <h3 class="word-name" id="word-name">Alento</h3>
-    <span class="word-class" id="word-class">substantivo masculino</span>
-    <p class="word-definition" id="word-definition">Aquilo que conforta, anima ou devolve forças; estímulo, consolo.</p>
-    <p class="word-example" id="word-example"><strong>Na prática</strong>Uma conversa acolhedora pode ser um alento em um dia difícil.</p>
-    <p class="word-detail" id="word-detail"><strong>Para guardar:</strong> Alento é aquela ajuda que chega e nos dá fôlego para continuar.</p>
-    <div class="word-actions">
-      <button type="button" class="primary" id="word-copy">▢ Copiar palavra</button>
-      <button type="button" id="word-share">↗ Compartilhar</button>
-    </div>
-    <p class="word-feedback" id="word-feedback" role="status" aria-live="polite"></p>
-  </article>
-  <p class="word-source">Significados resumidos em linguagem simples. Para aprofundar, consulte o <a href="https://dicionario.priberam.org/" target="_blank" rel="noopener noreferrer">Dicionário Priberam ↗</a>.</p>
-</section>
-
-
-<section class="facts-section" aria-labelledby="facts-title">
-  <div class="facts-heading">
-    <span class="facts-kicker">✦ Conhecimento que acolhe</span>
-    <h2 id="facts-title">Você sabia?</h2>
-    <p>Pequenas descobertas sobre livros, autores e a história do conhecimento.</p>
-  </div>
-  <div class="facts-grid">
-    <article class="fact-card">
-      <span class="fact-category">Machado de Assis</span>
-      <h3>Antes de ser romancista, Machado também foi tradutor.</h3>
-      <p>Seu primeiro livro publicado foi uma tradução, lançada em 1861. O primeiro romance, <em>Ressurreição</em>, só chegou em 1872.</p>
-      <a class="fact-source" href="https://www.academia.org.br/academicos/machado-de-assis/biografia" target="_blank" rel="noopener noreferrer">Fonte: Academia Brasileira de Letras ↗</a>
-    </article>
-    <article class="fact-card">
-      <span class="fact-category">Clássicos brasileiros</span>
-      <h3>Brás Cubas chegou aos leitores primeiro em capítulos.</h3>
-      <p><em>Memórias Póstumas de Brás Cubas</em> foi publicado em folhetins em 1880, antes de ganhar edição em livro em 1881.</p>
-      <a class="fact-source" href="https://www.academia.org.br/academicos/machado-de-assis/biografia" target="_blank" rel="noopener noreferrer">Fonte: Academia Brasileira de Letras ↗</a>
-    </article>
-    <article class="fact-card">
-      <span class="fact-category">Academia Brasileira</span>
-      <h3>Machado de Assis foi o primeiro presidente da ABL.</h3>
-      <p>Além de fundador da instituição, ele foi eleito presidente quando a Academia Brasileira de Letras foi instalada, em 1897.</p>
-      <a class="fact-source" href="https://machado.mec.gov.br/115-cronologia" target="_blank" rel="noopener noreferrer">Fonte: Ministério da Educação ↗</a>
-    </article>
-    <article class="fact-card">
-      <span class="fact-category">Bibliotecas</span>
-      <h3>A origem da Biblioteca Nacional no Brasil remonta a 1808.</h3>
-      <p>Seu acervo inicial veio com a corte de D. João VI. A coleção ajudou a formar uma das instituições culturais mais importantes do país.</p>
-      <a class="fact-source" href="https://www.gov.br/bn/pt-br/acesso-a-informacao-2/institucional/sobre-a-fbn/historico" target="_blank" rel="noopener noreferrer">Fonte: Fundação Biblioteca Nacional ↗</a>
-    </article>
-  </div>
-  <p class="fact-note">Curiosidades acompanhadas de fontes para você explorar o assunto com confiança.</p>
-</section>
-
 </main>
 <footer><div class="wrap"><p class="signature">Uma iniciativa do Projeto GERAÇÃO QUE ACOLHE – SENAC Votuporanga | Turma 24</p></div></footer>
 <script>
@@ -295,78 +145,6 @@ const acervo = [
 
 /* Mensagens originais da Estante que Acolhe. A seleção muda diariamente
    pela data local do visitante; sem API, cadastro ou serviço pago. */
-const mensagensDoDia = [{"frase":"Você não precisa ter todas as respostas para dar o próximo passo.","reflexao":"Às vezes, a coragem não é saber exatamente para onde ir; é continuar com cuidado, mesmo diante das dúvidas."},{"frase":"O conhecimento abre janelas onde antes só havia paredes.","reflexao":"Uma página, uma conversa ou uma pergunta podem mudar a maneira como enxergamos o mundo. Permita-se aprender algo novo."},{"frase":"Ser gentil também é uma forma de força.","reflexao":"Acolher não significa concordar com tudo. Significa tratar as pessoas com dignidade, inclusive nos momentos difíceis."},{"frase":"Recomeçar não apaga o caminho; transforma o que aprendemos nele.","reflexao":"Sua história não precisa ser perfeita para continuar. Experiências difíceis também podem ensinar, sem definir quem você é."},{"frase":"Há perguntas que merecem mais atenção do que respostas apressadas.","reflexao":"Escutar, observar e refletir são formas de respeitar a complexidade da vida e das pessoas."},{"frase":"Um pouco de cuidado, repetido todos os dias, também constrói grandes mudanças.","reflexao":"Não despreze os pequenos hábitos. O progresso costuma aparecer na constância, não na pressa."},{"frase":"A leitura nos empresta outros olhos para olhar o mundo.","reflexao":"Ao conhecer outras histórias, ampliamos nossa compreensão e descobrimos novas maneiras de pensar."},{"frase":"Nem todo dia precisa ser extraordinário para ter valor.","reflexao":"Os dias comuns também guardam encontros, aprendizados e pequenas alegrias. Às vezes, estar presente já é muito."},{"frase":"Respeitar o tempo do outro também é uma forma de carinho.","reflexao":"Cada pessoa atravessa seus próprios desafios. A empatia começa quando deixamos espaço para ouvir sem julgar."},{"frase":"A curiosidade é o começo de muitas descobertas.","reflexao":"Não tenha vergonha de perguntar. Aprender começa justamente quando reconhecemos que ainda há algo a descobrir."},{"frase":"Coragem não é ausência de medo; é escolher com consciência apesar dele.","reflexao":"Dê nome ao que preocupa você, procure apoio quando necessário e avance no ritmo que for possível."},{"frase":"Palavras podem construir pontes quando são usadas com responsabilidade.","reflexao":"Antes de falar, vale perguntar: isso é verdadeiro, necessário e respeitoso? A comunicação também é uma escolha ética."},{"frase":"Cuidar de si não é egoísmo; é reconhecer que você também importa.","reflexao":"Respeitar seus limites ajuda a construir relações mais honestas e uma rotina mais sustentável."},{"frase":"Uma boa ideia pode nascer de uma pergunta simples.","reflexao":"Observe o cotidiano com atenção. Muitas descobertas começam quando alguém decide olhar de novo."},{"frase":"Há dias em que permanecer de pé já é uma grande vitória.","reflexao":"Não diminua o valor do esforço que ninguém vê. Reconheça o caminho que você percorreu."},{"frase":"A vida também acontece nos intervalos, nas pausas e nos pequenos gestos.","reflexao":"Nem tudo precisa ser produtividade. Descansar, respirar e simplesmente estar aqui também faz parte da vida."},{"frase":"Você merece receber a mesma compreensão que oferece aos outros.","reflexao":"Fale consigo com respeito. Errar não tira seu valor, e precisar de ajuda não é sinal de fraqueza."},{"frase":"O amanhã não exige que você resolva tudo hoje.","reflexao":"Escolha o que está ao seu alcance agora. Um passo possível vale mais do que uma cobrança impossível."},{"frase":"Uma história pode nos fazer companhia quando faltam palavras.","reflexao":"A literatura não resolve todos os problemas, mas às vezes oferece acolhimento, perspectiva e um lugar para respirar."},{"frase":"A delicadeza não torna ninguém menor.","reflexao":"É possível ser firme sem ferir e estabelecer limites sem perder a humanidade."},{"frase":"O que você aprende hoje pode iluminar uma escolha de amanhã.","reflexao":"Continue curioso. O conhecimento cresce aos poucos e muitas vezes revela caminhos que antes pareciam invisíveis."},{"frase":"Nem toda despedida apaga o carinho que existiu.","reflexao":"Alguns ciclos terminam, mas aquilo que foi verdadeiro pode continuar fazendo parte da nossa história."},{"frase":"Há força em reconhecer: hoje eu não consigo sozinho.","reflexao":"Pedir apoio é uma atitude de responsabilidade consigo mesmo. Ninguém precisa atravessar tudo sem companhia."},{"frase":"A esperança não precisa fazer barulho para continuar viva.","reflexao":"Às vezes ela aparece como uma pequena disposição para tentar mais uma vez."},{"frase":"Seu valor não depende da aprovação de todos.","reflexao":"Ouvir opiniões pode ajudar, mas não entregue aos outros a responsabilidade de definir quem você é."},{"frase":"A escuta atenta é um presente que não custa nada.","reflexao":"Quando alguém fala, ofereça presença. Nem sempre é preciso aconselhar; muitas vezes, compreender já acolhe."},{"frase":"O mundo fica maior quando aprendemos a olhar por outras perspectivas.","reflexao":"Conhecer experiências diferentes das nossas pode diminuir preconceitos e ampliar a empatia."},{"frase":"Não confunda um momento difícil com uma vida sem possibilidades.","reflexao":"O presente merece cuidado, mas não precisa ser tratado como uma sentença sobre o futuro."},{"frase":"A paciência também é uma forma de confiança no processo.","reflexao":"Algumas mudanças precisam de tempo, repetição e gentileza para criar raízes."},{"frase":"Uma escolha consciente pode valer mais do que mil impulsos.","reflexao":"Respire, procure informações e pense nas consequências. A liberdade também floresce com responsabilidade."},{"frase":"Você pode mudar de ideia quando aprende algo novo.","reflexao":"Rever uma opinião não é fraqueza; pode ser sinal de honestidade intelectual e maturidade."},{"frase":"O afeto se revela também na maneira como tratamos quem não pode nos oferecer nada.","reflexao":"Respeito e gentileza não deveriam depender de recompensa."},{"frase":"Toda pessoa carrega capítulos que não conhecemos.","reflexao":"Antes de julgar uma história, lembre-se de que você talvez não tenha lido suas páginas mais difíceis."},{"frase":"A simplicidade pode guardar uma beleza imensa.","reflexao":"Um café tranquilo, uma conversa sincera ou alguns minutos de silêncio podem devolver sentido ao dia."},{"frase":"Não permita que a pressa roube sua capacidade de perceber.","reflexao":"Olhe ao redor. Há detalhes, pessoas e oportunidades que só aparecem quando diminuímos o ritmo."},{"frase":"Aprender é aceitar que ainda estamos em construção.","reflexao":"Não saber tudo não é defeito. É justamente o espaço onde a descoberta pode acontecer."},{"frase":"A coragem também sabe pedir desculpas.","reflexao":"Assumir um erro, reparar o que for possível e agir diferente exige honestidade."},{"frase":"Seja firme com seus princípios e gentil com as pessoas.","reflexao":"É possível discordar sem humilhar. O respeito não precisa desaparecer quando surgem diferenças."},{"frase":"Nem toda resposta chega no momento em que desejamos.","reflexao":"Enquanto ela não vem, cuide do que está ao seu alcance e evite transformar a incerteza em sofrimento antecipado."},{"frase":"O cuidado verdadeiro respeita limites.","reflexao":"Ajudar alguém não significa esquecer de si. Relações saudáveis precisam de consideração dos dois lados."},{"frase":"Uma mente aberta não é uma mente sem critérios.","reflexao":"Esteja disposto a ouvir, mas também a verificar, questionar e distinguir evidências de opiniões."},{"frase":"O passado pode ensinar sem precisar comandar o presente.","reflexao":"Lembre do que aconteceu para aprender, não para se condenar eternamente."},{"frase":"Pequenos atos de justiça também mudam o ambiente ao nosso redor.","reflexao":"Tratar todos com dignidade começa nas atitudes cotidianas, inclusive quando ninguém está observando."},{"frase":"A beleza de uma conversa está também no espaço que damos ao outro.","reflexao":"Não prepare apenas sua resposta. Tente compreender o que a outra pessoa realmente quer dizer."},{"frase":"Você não precisa transformar cada dificuldade em uma lição imediatamente.","reflexao":"Há momentos em que basta sentir, descansar e procurar apoio. O significado pode chegar depois."},{"frase":"A imaginação abre caminhos que a rotina não mostra.","reflexao":"Permita-se sonhar, criar e explorar ideias. A criatividade também é uma maneira de descobrir possibilidades."},{"frase":"Ser responsável é escolher mesmo quando ninguém está olhando.","reflexao":"A integridade aparece nas pequenas decisões que mantemos quando seria mais fácil fazer o contrário."},{"frase":"A gentileza consigo mesmo pode ser o começo de uma mudança.","reflexao":"Troque a autocrítica cruel por uma pergunta útil: qual é o próximo passo que posso dar?"},{"frase":"Há dignidade em todos os trabalhos feitos com honestidade.","reflexao":"Nenhuma função torna alguém mais ou menos merecedor de respeito."},{"frase":"A leitura não exige pressa; exige presença.","reflexao":"Leia uma página ou um capítulo. O importante é permitir que as palavras encontrem espaço em você."},{"frase":"O silêncio pode ser descanso, mas também precisa dar lugar ao diálogo.","reflexao":"Quando algo importa, procure um momento seguro para conversar com clareza e respeito."},{"frase":"Não deixe que uma comparação apague sua própria trajetória.","reflexao":"Cada pessoa enfrenta condições e tempos diferentes. Meça seu avanço pelo caminho que você está construindo."},{"frase":"A confiança cresce quando palavras e atitudes caminham juntas.","reflexao":"Promessas importam, mas a constância dos gestos é o que sustenta relações."},{"frase":"A dúvida pode ser o início de uma investigação honesta.","reflexao":"Em vez de aceitar a primeira explicação, procure fontes confiáveis e permita que os fatos orientem sua conclusão."},{"frase":"Há beleza em continuar aprendendo com pessoas de todas as idades.","reflexao":"A experiência pode vir de muitos lugares. Escutar gerações diferentes enriquece nossa compreensão."},{"frase":"O respeito começa quando reconhecemos a humanidade do outro.","reflexao":"Ninguém deve ser reduzido a um erro, uma aparência, uma condição ou uma opinião."},{"frase":"Você pode construir um dia melhor a partir de um gesto pequeno.","reflexao":"Arrumar um canto, mandar uma mensagem carinhosa ou beber água pode ser um começo gentil."},{"frase":"A liberdade ganha sentido quando considera a responsabilidade.","reflexao":"Nossas escolhas afetam outras pessoas. Pensar nisso não limita a liberdade; torna seu exercício mais consciente."},{"frase":"Não é preciso vencer todas as discussões para preservar sua paz.","reflexao":"Escolha com cuidado quais conversas merecem sua energia e quais precisam de uma pausa."},{"frase":"O conhecimento é mais valioso quando também nos torna mais humanos.","reflexao":"Aprender não serve apenas para acumular informações, mas para compreender melhor e agir com responsabilidade."},{"frase":"A vida não é uma prova em que todos precisam seguir o mesmo ritmo.","reflexao":"Respeite seu processo sem abandonar seus compromissos e seus sonhos."},{"frase":"Às vezes, o primeiro passo é admitir que algo precisa mudar.","reflexao":"A honestidade diante da realidade abre espaço para decisões mais saudáveis."},{"frase":"Uma palavra cuidadosa pode permanecer na memória de alguém por muito tempo.","reflexao":"Use sua voz para orientar, encorajar e esclarecer, não para diminuir quem está diante de você."},{"frase":"O que é importante merece atenção, não apenas intenção.","reflexao":"Reserve tempo para as pessoas, os projetos e os valores que você diz querer cultivar."},{"frase":"A maturidade aparece quando conseguimos aprender sem precisar vencer o outro.","reflexao":"Uma conversa não precisa ter derrotados. Pode terminar com mais compreensão dos dois lados."},{"frase":"Mesmo uma caminhada longa começa com um movimento possível.","reflexao":"Não espere sentir segurança absoluta para começar. Prepare-se, dê o primeiro passo e ajuste a rota."},{"frase":"Acolher é oferecer presença sem exigir que alguém esconda sua dor.","reflexao":"Às vezes, a melhor companhia é aquela que não apressa a recuperação nem cobra alegria."},{"frase":"O coração também precisa de espaços tranquilos.","reflexao":"Proteja momentos de descanso, silêncio e convivência que façam bem à sua vida."},{"frase":"A verdade merece cuidado, contexto e coragem.","reflexao":"Falar com honestidade não é licença para ferir; é compromisso com clareza e respeito."},{"frase":"Cada livro guarda uma porta; cada leitor decide quando atravessá-la.","reflexao":"Escolha uma história hoje. Talvez ela encontre uma pergunta que você ainda não sabia fazer."},{"frase":"O futuro é construído por decisões pequenas e repetidas.","reflexao":"Não subestime a força de uma atitude correta mantida ao longo do tempo."},{"frase":"Você pode ser uma presença boa no dia de alguém.","reflexao":"Um cumprimento, uma escuta sincera ou uma ajuda possível podem fazer diferença."},{"frase":"A sabedoria começa quando a certeza aceita ser examinada.","reflexao":"Questione suas próprias ideias com a mesma disposição com que questiona as dos outros."},{"frase":"Não deixe que a dificuldade endureça aquilo que há de humano em você.","reflexao":"É possível aprender a se proteger sem perder a capacidade de sentir empatia."},{"frase":"Hoje também pode ser um bom dia para começar de novo, com calma.","reflexao":"Não precisa fazer grandes promessas. Escolha uma atitude concreta e dê a ela sua atenção."}];
-function iniciarFraseDoDia() {
- const frase=document.getElementById("daily-text"), reflexao=document.getElementById("daily-reflection");
- const dataEl=document.getElementById("daily-date"), copiar=document.getElementById("copiar-frase");
- const compartilhar=document.getElementById("compartilhar-frase"), feedback=document.getElementById("daily-feedback");
- if(!frase||!reflexao||!dataEl||!copiar||!compartilhar||!feedback)return;
- const agora=new Date(), inicio=new Date(agora.getFullYear(),0,0);
- const dia=Math.floor((agora-inicio)/86400000), item=mensagensDoDia[(dia-1)%mensagensDoDia.length];
- frase.textContent="“"+item.frase+"”"; reflexao.textContent=item.reflexao;
- dataEl.textContent=agora.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).toUpperCase();
- const texto=()=>item.frase+"\n\n"+item.reflexao+"\n\nMensagem autoral • Estante que Acolhe\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
- copiar.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());feedback.textContent="Frase e reflexão copiadas!";}catch(e){feedback.textContent="Não foi possível copiar automaticamente neste navegador.";}});
- compartilhar.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Frase do Dia • Estante que Acolhe",text:texto()});}else if(navigator.clipboard){await navigator.clipboard.writeText(texto());feedback.textContent="Texto copiado para você compartilhar.";}else{feedback.textContent="Use a opção Copiar para compartilhar esta mensagem.";}}catch(e){if(e&&e.name!=="AbortError")feedback.textContent="Não foi possível compartilhar neste navegador."; }});
-}
-
-
-const palavrasDoDia = [
- {palavra:"Acolhimento",classe:"substantivo masculino",significado:"Ato de receber alguém com atenção, respeito, cuidado e disposição para ouvir.",exemplo:"O acolhimento começa quando alguém encontra espaço para ser ouvido sem julgamento.",detalhe:"Mais do que receber, acolher é fazer com que a outra pessoa se sinta respeitada e considerada."},
- {palavra:"Alento",classe:"substantivo masculino",significado:"Aquilo que conforta, anima ou devolve forças; estímulo ou consolo.",exemplo:"Uma conversa acolhedora pode ser um alento em um dia difícil.",detalhe:"É aquela ajuda que chega e nos dá fôlego para continuar."},
- {palavra:"Epifania",classe:"substantivo feminino",significado:"Compreensão repentina e marcante; momento em que algo se revela com clareza.",exemplo:"Ao reler o capítulo, teve uma epifania sobre o sentido da história.",detalhe:"A palavra também é usada para nomear uma descoberta interior, não apenas uma revelação religiosa."},
- {palavra:"Serendipidade",classe:"substantivo feminino",significado:"Descoberta feliz ou valiosa que acontece por acaso, enquanto se procurava ou fazia outra coisa.",exemplo:"Encontrar aquele livro por acaso foi uma serendipidade.",detalhe:"Não é simplesmente sorte: costuma envolver atenção para reconhecer o valor de um encontro inesperado."},
- {palavra:"Resiliência",classe:"substantivo feminino",significado:"Capacidade de se adaptar e se reorganizar diante de dificuldades ou mudanças.",exemplo:"Com apoio e tempo, ela encontrou maneiras de seguir em frente com resiliência.",detalhe:"Ser resiliente não significa não sofrer; significa poder construir recursos para atravessar situações difíceis."},
- {palavra:"Saudade",classe:"substantivo feminino",significado:"Sentimento de falta ou lembrança afetuosa de alguém, de algo ou de um tempo vivido.",exemplo:"A fotografia despertou saudade das tardes em família.",detalhe:"É uma palavra muito presente na cultura de língua portuguesa e pode reunir carinho, ausência e memória."},
- {palavra:"Ímpeto",classe:"substantivo masculino",significado:"Impulso intenso; força ou energia com que alguém age.",exemplo:"No ímpeto de responder, respirou fundo e decidiu pensar melhor.",detalhe:"A palavra pode indicar entusiasmo, mas também uma ação precipitada, dependendo do contexto."},
- {palavra:"Contemplar",classe:"verbo",significado:"Observar atentamente; admirar ou refletir sobre algo com calma.",exemplo:"Antes de entrar, parou para contemplar o céu no fim da tarde.",detalhe:"Contemplar é mais do que olhar rapidamente: envolve atenção e presença."},
- {palavra:"Efêmero",classe:"adjetivo",significado:"Que dura pouco tempo; passageiro ou temporário.",exemplo:"A beleza efêmera das flores tornou o jardim ainda mais especial.",detalhe:"A palavra lembra que algumas experiências são breves e, ainda assim, podem ter grande valor."},
- {palavra:"Perspicácia",classe:"substantivo feminino",significado:"Faculdade de perceber ou compreender com rapidez e clareza; agudeza de compreensão.",exemplo:"Com perspicácia, percebeu um detalhe que havia passado despercebido.",detalhe:"Não é apenas inteligência: envolve observar nuances e ligar informações."},
- {palavra:"Eloquente",classe:"adjetivo",significado:"Que se expressa com clareza e força; que comunica de modo convincente.",exemplo:"Seu gesto foi mais eloquente do que qualquer discurso.",detalhe:"Também pode descrever algo que, mesmo sem palavras, transmite uma mensagem evidente."},
- {palavra:"Idiossincrasia",classe:"substantivo feminino",significado:"Característica particular, maneira própria de pensar, sentir ou agir.",exemplo:"Organizar os livros por cor era uma idiossincrasia daquele leitor.",detalhe:"A palavra costuma nomear particularidades individuais, inclusive hábitos e preferências peculiares."},
- {palavra:"Inexorável",classe:"adjetivo",significado:"Que não se pode evitar, impedir ou abrandar; implacável.",exemplo:"O tempo segue seu curso inexorável.",detalhe:"É uma palavra de tom forte, frequentemente usada para destacar algo inevitável."},
- {palavra:"Benevolência",classe:"substantivo feminino",significado:"Disposição para fazer o bem; bondade e compreensão em relação aos outros.",exemplo:"A benevolência com que recebeu o visitante tornou a conversa mais leve.",detalhe:"Não significa concordar com tudo, mas agir com boa vontade e humanidade."},
- {palavra:"Tergiversar",classe:"verbo",significado:"Evitar responder diretamente; usar rodeios ou mudar de assunto para escapar de uma questão.",exemplo:"Quando perguntaram sobre o atraso, ele preferiu tergiversar.",detalhe:"É um verbo útil para descrever respostas evasivas ou pouco objetivas."},
- {palavra:"Taciturno",classe:"adjetivo",significado:"Que fala pouco; calado, reservado ou de aparência melancólica.",exemplo:"Naquela manhã, permaneceu taciturno durante todo o caminho.",detalhe:"Descreve um comportamento ou estado, mas não revela por si só o motivo do silêncio."},
- {palavra:"Verossímil",classe:"adjetivo",significado:"Que parece verdadeiro ou possível; que tem aparência de verdade.",exemplo:"A autora criou uma personagem tão verossímil que parecia real.",detalhe:"Na literatura, uma situação não precisa ter acontecido de verdade para ser verossímil."},
- {palavra:"Ímpar",classe:"adjetivo",significado:"Que não tem par; singular, incomum ou extraordinário.",exemplo:"A biblioteca oferece uma oportunidade ímpar de descobrir novos autores.",detalhe:"Além do sentido matemático de número não divisível por dois, também significa algo singular."},
- {palavra:"Candura",classe:"substantivo feminino",significado:"Qualidade de quem demonstra simplicidade, sinceridade ou pureza de intenção.",exemplo:"A candura da criança apareceu em sua pergunta espontânea.",detalhe:"Pode transmitir delicadeza e sinceridade, mas não deve ser confundida com falta de inteligência."},
- {palavra:"Quimera",classe:"substantivo feminino",significado:"Fantasia ou projeto imaginário, muitas vezes difícil ou impossível de realizar.",exemplo:"Sem planejamento, a promessa parecia uma quimera distante.",detalhe:"Na mitologia grega, Quimera era um ser fantástico; por isso a palavra também ganhou sentido de ilusão."},
- {palavra:"Parcimônia",classe:"substantivo feminino",significado:"Moderação no uso de recursos; economia, sobriedade ou cautela.",exemplo:"Usou os recursos com parcimônia para que não faltassem depois.",detalhe:"É uma boa palavra para falar de equilíbrio, evitando excessos."},
- {palavra:"Frugal",classe:"adjetivo",significado:"Simples e moderado, especialmente em relação à alimentação, aos gastos ou ao modo de viver.",exemplo:"Preparou um jantar frugal, mas cheio de carinho.",detalhe:"Frugal não quer dizer necessariamente pobre ou sem graça: destaca a simplicidade e a moderação."},
- {palavra:"Prolixo",classe:"adjetivo",significado:"Que se estende demais ao falar ou escrever; excessivamente longo ou detalhado.",exemplo:"O relatório ficou prolixo e poderia ser mais direto.",detalhe:"É o oposto de conciso. Em muitos textos, cortar excessos melhora a clareza."},
- {palavra:"Conciso",classe:"adjetivo",significado:"Que expressa muito com poucas palavras; breve e claro.",exemplo:"A explicação foi concisa, mas respondeu a todas as dúvidas.",detalhe:"Ser conciso não é deixar informações importantes de fora, e sim evitar o que não acrescenta."},
- {palavra:"Diligência",classe:"substantivo feminino",significado:"Cuidado, atenção e empenho na realização de uma tarefa; zelo.",exemplo:"A equipe conduziu o trabalho com diligência e responsabilidade.",detalhe:"Em contextos jurídicos e administrativos, a palavra também pode designar uma providência ou investigação."},
- {palavra:"Equidade",classe:"substantivo feminino",significado:"Princípio de justiça que considera as diferenças e necessidades de cada pessoa para buscar tratamento justo.",exemplo:"A equidade procura oferecer condições adequadas para que todos tenham oportunidades reais.",detalhe:"Igualdade é oferecer o mesmo; equidade considera o que é necessário para alcançar justiça."},
- {palavra:"Alteridade",classe:"substantivo feminino",significado:"Reconhecimento do outro como alguém diferente de nós, com experiências e perspectivas próprias.",exemplo:"A leitura de outras culturas pode ampliar nossa alteridade.",detalhe:"A ideia convida a respeitar diferenças sem tentar transformar o outro em uma cópia de nós."},
- {palavra:"Reminiscência",classe:"substantivo feminino",significado:"Lembrança vaga ou fragmento de uma experiência passada que retorna à memória.",exemplo:"O cheiro do café trouxe reminiscências da casa dos avós.",detalhe:"É uma palavra frequente em textos literários para falar de memórias que reaparecem."},
- {palavra:"Inefável",classe:"adjetivo",significado:"Tão extraordinário, intenso ou delicado que é difícil expressar em palavras.",exemplo:"Descreveu como inefável a emoção de reencontrar a família.",detalhe:"A palavra não quer dizer que nada possa ser dito, mas que a linguagem parece insuficiente."},
- {palavra:"Apaziguar",classe:"verbo",significado:"Acalmar uma situação, reduzir conflitos ou restabelecer a paz.",exemplo:"Uma conversa honesta ajudou a apaziguar os ânimos.",detalhe:"Apaziguar não é esconder um problema: pode ser o primeiro passo para enfrentá-lo sem agressividade."},
- {palavra:"Auspicioso",classe:"adjetivo",significado:"Que indica ou promete bons resultados; favorável, promissor.",exemplo:"O início do projeto foi auspicioso e trouxe novas possibilidades.",detalhe:"É uma palavra de tom positivo, usada para falar de sinais ou circunstâncias favoráveis."}
-];
-function iniciarPalavraDoDia() {
- const nome=document.getElementById("word-name"), letra=document.getElementById("word-letter");
- const classe=document.getElementById("word-class"), significado=document.getElementById("word-definition");
- const exemplo=document.getElementById("word-example"), detalhe=document.getElementById("word-detail");
- const dataEl=document.getElementById("word-date"), copiar=document.getElementById("word-copy");
- const compartilhar=document.getElementById("word-share"), feedback=document.getElementById("word-feedback");
- if(!nome||!letra||!classe||!significado||!exemplo||!detalhe||!dataEl||!copiar||!compartilhar||!feedback)return;
- const agora=new Date(), inicio=new Date(agora.getFullYear(),0,0);
- const dia=Math.floor((agora-inicio)/86400000), item=palavrasDoDia[(dia-1)%palavrasDoDia.length];
- nome.textContent=item.palavra; letra.textContent=item.palavra.charAt(0).toLocaleUpperCase("pt-BR");
- classe.textContent=item.classe; significado.textContent=item.significado;
- exemplo.replaceChildren();
- const rotulo=document.createElement("strong"); rotulo.textContent="Na prática";
- exemplo.append(rotulo,document.createTextNode(item.exemplo));
- detalhe.replaceChildren();
- const destaque=document.createElement("strong"); destaque.textContent="Para guardar: ";
- detalhe.append(destaque,document.createTextNode(item.detalhe));
- dataEl.textContent="PALAVRA DE "+agora.toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}).toLocaleUpperCase("pt-BR");
- const texto=()=>item.palavra+" — "+item.classe+"\n\nSignificado: "+item.significado+"\n\nExemplo: "+item.exemplo+"\n\nPara guardar: "+item.detalhe+"\n\nPalavra do Dia • Estante que Acolhe\nhttps://danielteigaf-jpg.github.io/estante-que-acolhe/";
- copiar.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(texto());feedback.textContent="Palavra e significado copiados!";}catch(e){feedback.textContent="Não foi possível copiar automaticamente neste navegador.";}});
- compartilhar.addEventListener("click",async()=>{try{if(navigator.share){await navigator.share({title:"Palavra do Dia • Estante que Acolhe",text:texto()});}else if(navigator.clipboard){await navigator.clipboard.writeText(texto());feedback.textContent="Texto copiado para você compartilhar.";}else{feedback.textContent="Use a opção Copiar para compartilhar esta palavra.";}}catch(e){if(e&&e.name!=="AbortError")feedback.textContent="Não foi possível compartilhar neste navegador."; }});
-}
-
 function normalizar(valor) {
   return String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
@@ -472,10 +250,8 @@ function iniciarAcervo() {
   renderizar();
 }
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", function () { iniciarAcervo(); iniciarFraseDoDia(); iniciarPalavraDoDia(); });
+  document.addEventListener("DOMContentLoaded", function () { iniciarAcervo(); });
 } else {
   iniciarAcervo();
-  iniciarFraseDoDia();
-  iniciarPalavraDoDia();
 }
 </script></body></html>
