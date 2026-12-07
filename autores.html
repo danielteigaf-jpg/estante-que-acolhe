@@ -60,6 +60,7 @@ main{padding:0 0 64px}
 .read{color:#fff;background:var(--accent);border:1px solid var(--accent)}
 .read:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .actions [hidden]{display:none}
+.shelf-select{width:100%;min-height:43px;margin-top:12px;padding:9px 11px;border:1px solid #e5d7c9;border-radius:10px;background:#fffdf9;color:#57473d;font:600 .75rem var(--sans);cursor:pointer}.shelf-select:focus{outline:2px solid #c85a3266;outline-offset:2px}
 .footer{padding:31px 0 36px;color:#f8e9dc;background:#34231e;text-align:center}
 .footer p{margin:0;font-size:.8rem}
 .footer a{display:inline-block;margin-top:8px;color:#f1c99e;font-size:.75rem;font-weight:700;text-decoration:none}
@@ -101,6 +102,13 @@ main{padding:0 0 64px}
           <p>Aborda manipulação, dependência emocional, isolamento, sofrimento psicológico e temas relacionados à morte.</p>
           <label class="age-check"><input id="age-confirm" type="checkbox"><span>Confirmo que tenho 16 anos ou mais e li o aviso de conteúdo.</span></label>
         </section>
+        <label for="independent-shelf" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Adicionar à Minha Estante</label>
+        <select class="shelf-select" id="independent-shelf" aria-label="Adicionar Quando Tudo Mata à Minha Estante ou alterar o status">
+          <option value="">＋ Adicionar à Minha Estante</option>
+          <option value="Quero ler">Quero ler</option>
+          <option value="Estou lendo">Estou lendo</option>
+          <option value="Já li">Já li</option>
+        </select>
         <div class="actions">
           <a class="read" id="read-book" href="pdfs/quando-tudo-mata.pdf" target="_blank" rel="noopener" hidden>↗ Ler Online</a>
         </div>
@@ -116,6 +124,19 @@ main{padding:0 0 64px}
 </footer>
 <script>
 (function(){
+  const shelfKey="estanteQueAcolhe:minhaEstante:v1";
+  const shelfSelect=document.getElementById("independent-shelf");
+  if(shelfSelect){
+    let shelfData={};
+    try{shelfData=JSON.parse(localStorage.getItem(shelfKey)||"{}")||{};}catch(erro){}
+    shelfSelect.value=shelfData["Quando Tudo Mata"]||"";
+    shelfSelect.addEventListener("change",function(){
+      try{shelfData=JSON.parse(localStorage.getItem(shelfKey)||"{}")||{};}catch(erro){shelfData={};}
+      if(shelfSelect.value)shelfData["Quando Tudo Mata"]=shelfSelect.value;
+      else delete shelfData["Quando Tudo Mata"];
+      try{localStorage.setItem(shelfKey,JSON.stringify(shelfData));}catch(erro){}
+    });
+  }
   const confirmacao=document.getElementById("age-confirm");
   const leitura=document.getElementById("read-book");
   if(confirmacao&&leitura){
