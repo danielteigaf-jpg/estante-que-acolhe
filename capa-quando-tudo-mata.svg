@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="894" viewBox="0 0 596 894" role="img" aria-labelledby="title desc">
+  <title id="title">Capa de Quando Tudo Mata, de Daniel Ferreira</title>
+  <desc id="desc">Capa em tom marfim, com o título em letras serifadas claras e o nome Daniel Ferreira na parte inferior.</desc>
+  <rect width="596" height="894" fill="#f4eedf"/>
+  <g fill="#d6d1ca" text-anchor="middle" font-family="Bodoni 72, Didot, 'Times New Roman', serif" font-weight="400">
+    <text x="298" y="426" font-size="65" letter-spacing="-1.5">QUANDO TUDO</text>
+    <text x="298" y="526" font-size="65" letter-spacing="1">MATA</text>
+  </g>
+  <text x="298" y="844" fill="#bdb2a5" text-anchor="middle" font-family="Bodoni 72, Didot, 'Times New Roman', serif" font-size="25">Daniel Ferreira</text>
+</svg>
