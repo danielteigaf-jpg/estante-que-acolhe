@@ -100,7 +100,7 @@ main{padding-bottom:64px}
 .shelf-tab.active{background:var(--wine);border-color:var(--wine);color:#fff8ef}
 .shelf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:11px}
 .shelf-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #eadfd3;border-radius:13px;background:#fffdfa}
-.shelf-item strong{display:block;color:var(--wine);font:600 1rem/1.3 var(--serif)}
+.shelf-book-link{display:inline-block;color:var(--wine);font:600 1rem/1.3 var(--serif);text-decoration:none}.shelf-book-link:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}.shelf-book-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .shelf-item small{display:block;margin-top:3px;color:var(--muted);font-size:.72rem}
 .shelf-item-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
 .shelf-item-actions select{max-width:125px;padding:7px 8px;border:1px solid #e2d4c6;border-radius:9px;background:#fffdfa;color:var(--ink);font:600 .68rem var(--sans)}
@@ -198,7 +198,7 @@ function salvarMinhaEstante(){
   catch(erro){/* A página continua utilizável mesmo se o navegador bloquear o armazenamento. */}
 }
 const livrosIndependentes = [
-  {titulo:"Quando Tudo Mata",autor:"Daniel Ferreira"}
+  {titulo:"Quando Tudo Mata",autor:"Daniel Ferreira",pagina:"autores.html#book-title"}
 ];
 function renderizarMinhaEstante(){
   const lista=document.getElementById("shelf-list");
@@ -216,7 +216,8 @@ function renderizarMinhaEstante(){
   livros.forEach(function(livro){
     const item=document.createElement("article");item.className="shelf-item";
     const dados=document.createElement("div");
-    const titulo=document.createElement("strong");titulo.textContent=livro.titulo;
+    const titulo=document.createElement("a");titulo.className="shelf-book-link";titulo.textContent=livro.titulo;
+    titulo.href=livro.pagina || ("#livro-"+normalizar(livro.titulo).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
     const autor=document.createElement("small");autor.textContent="por "+livro.autor;
     dados.append(titulo,autor);
     const acoes=document.createElement("div");acoes.className="shelf-item-actions";
@@ -247,6 +248,7 @@ function normalizar(valor) {
 function criarCartao(livro) {
   const card = document.createElement("article");
   card.className = "card";
+  card.id = "livro-" + normalizar(livro.titulo).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
   const capa = document.createElement("div");
   capa.className = "cover-wrap";
