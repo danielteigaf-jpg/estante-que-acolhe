@@ -43,8 +43,8 @@ select{max-width:230px;background:var(--paper);color:var(--ink);border:1px solid
 .reader{max-width:var(--reader-width);margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,62px);box-shadow:var(--shadow);min-height:420px}
 .chapter-kicker{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);font-weight:800;margin:0 0 7px}
 .chapter-title{font:600 clamp(1.5rem,4vw,2rem)/1.3 Literata,Georgia,serif;margin:0 0 28px}
-.chapter-text{font:400 var(--reader-size)/var(--reader-line) Literata,Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
-.chapter-text p{margin:0 0 1.25em;text-indent:1.4em}
+.chapter-text{font:400 var(--reader-size)/var(--reader-line) Literata,Georgia,serif;color:var(--ink);overflow-wrap:normal;word-break:normal;hyphens:auto;text-align:justify;text-wrap:pretty}
+.chapter-text p{margin:0 0 1.15em;text-indent:1.5em;orphans:3;widows:3}.chapter-text p:first-child{text-indent:0}.chapter-text p:has(+ p){margin-bottom:1.15em}
 .chapter-text h2,.chapter-text h3{font-family:Literata,Georgia,serif;line-height:1.35}
 .chapter-text blockquote{border-left:3px solid var(--accent);margin:1.5em 0;padding:.2em 0 .2em 1.2em;color:var(--muted)}
 .chapter-text ul,.chapter-text ol{padding-left:1.5em}
@@ -79,7 +79,7 @@ select{max-width:230px;background:var(--paper);color:var(--ink);border:1px solid
 <section class="reader" aria-live="polite"><div id="reader-content" class="status"><div class="spinner"></div><strong>Preparando o livro para você…</strong>Estamos buscando o texto em uma fonte de domínio público.</div></section>
 <nav class="navigation" aria-label="Navegação entre capítulos"><button id="previous" disabled>← Capítulo anterior</button><button id="next" disabled>Próximo capítulo →</button></nav>
 <p class="hint">Seu progresso e suas preferências ficam salvos somente neste dispositivo.</p>
-<p class="source">Texto consultado na <a id="source-link" href="https://pt.wikisource.org/wiki/Dom_Casmurro" target="_blank" rel="noopener noreferrer">Wikisource</a>. Obra em domínio público. A edição consultada pode preservar a grafia original.</p>
+<p class="source">Texto-base consultado na <a id="source-link" href="https://pt.wikisource.org/wiki/Dom_Casmurro" target="_blank" rel="noopener noreferrer">Wikisource</a>, com ajustes de grafia para facilitar a leitura. Referência de conferência: <a href="https://objdigital.bn.br/objdigital2/Acervo_Digital/Livros_eletronicos/fbn_dom_casmurro.pdf" target="_blank" rel="noopener noreferrer">Biblioteca Nacional</a>.</p>
 </main>
 <script>
 (function(){
@@ -99,13 +99,45 @@ const previous=document.getElementById("previous");
 const next=document.getElementById("next");
 const romanMap=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
 function roman(n){let out="";for(const [value,symbol] of romanMap){while(n>=value){out+=symbol;n-=value;}}return out;}
+function modernizeText(value){
+ const replacements=[
+  [/\\bchapéo(s)?\\b/gi,(_,s)=>"chapéu"+(s?"s":"")],
+  [/\\bcomprimentou(-me)?\\b/gi,(_,s)=>"cumprimentou"+(s||"")],
+  [/\\bsuccedeu\\b/gi,"sucedeu"],
+  [/\\bcançado(s)?\\b/gi,(_,s)=>"cansado"+(s||"")],
+  [/\\btres\\b/gi,"três"],
+  [/\\belle(s)?\\b/gi,(_,s)=>"ele"+(s?"s":"")],
+  [/\\bmettesse(m)?\\b/gi,(_,s)=>"metesse"+(s||"")],
+  [/\\baccordando\\b/gi,"acordando"],
+  [/\\btiral-os\\b/gi,"tirá-los"],
+  [/\\bvisinhos\\b/gi,"vizinhos"],
+  [/\\bdiccionarios\\b/gi,"dicionários"],
+  [/\\bcomsigo\\b/gi,"consigo"],
+  [/\\bveiu\\b/gi,"veio"],
+  [/\\bpoz\\b/gi,"pôs"],
+  [/\\bvae\\b/gi,"vai"],
+  [/\\b d'aqui\\b/gi," daqui"],
+  [/\\bTambem\\b/g,"Também"],
+  [/\\btambem\\b/g,"também"],
+  [/\\b titulo\\b/gi," título"],
+  [/\\bDo tilulo\\b/gi,"Do título"],
+  [/\\bDo titulo\\b/gi,"Do título"],
+  [/\\bpôde ser que\\b/gi,"pode ser que"],
+  [/dosministros/gi,"dos ministros"],
+  [/versosnobolso/gi,"versos no bolso"],
+  [/Sãomuitobonitos/gi,"São muito bonitos"]
+ ];
+ let text=value;
+ for(const [pattern,replacement] of replacements)text=text.replace(pattern,replacement);
+ return text;
+}
 function safeText(html){
  const parsed=new DOMParser().parseFromString(html,"text/html");
  const root=parsed.querySelector(".mw-parser-output")||parsed.body;
- root.querySelectorAll("script,style,table,.mw-editsection,.noprint,.metadata,.navbox,.catlinks,.references,.reflist,.reference,.thumb,.gallery,.toc,.printfooter,sup").forEach(el=>el.remove());
+ root.querySelectorAll("script,style,table,.mw-editsection,.noprint,.metadata,.navbox,.catlinks,.references,.reflist,.reference,.thumb,.gallery,.toc,.printfooter,.ws-noexport,.ws-header,.ws-footer,.ws-breadcrumbs,sup").forEach(el=>el.remove());\n root.querySelectorAll("p,div,span,h1,h2,h3,h4").forEach(el=>{const t=(el.textContent||"").trim();if(t.startsWith("Edição de referência:")||t.startsWith("5772Dom Casmurro")||t==="Dom Casmurro por Machado de Assis")el.remove();});
  const allowed=new Set(["P","BR","EM","I","B","STRONG","H2","H3","H4","BLOCKQUOTE","UL","OL","LI","HR","DL","DT","DD"]);
  function clean(node){
-  if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(node.textContent);
+  if(node.nodeType===Node.TEXT_NODE)return document.createTextNode(modernizeText(node.textContent));
   if(node.nodeType!==Node.ELEMENT_NODE)return document.createDocumentFragment();
   if(["SCRIPT","STYLE","IMG","SVG","IFRAME","VIDEO","AUDIO","FORM"].includes(node.tagName))return document.createDocumentFragment();
   const children=document.createDocumentFragment();
