@@ -101,6 +101,23 @@ main{padding-bottom:64px}
 .daily-actions button:focus-visible{outline:3px solid #c85a3266;outline-offset:2px}
 @media(max-width:520px){.daily-quote{margin:32px auto 38px;padding:27px 21px}.daily-quote:before{inset:8px}.daily-signature{flex-direction:column;gap:7px}.daily-actions{width:100%}.daily-actions button{flex:1;justify-content:center}}
 
+
+/* Você sabia? — pequenas descobertas com fontes para continuar aprendendo. */
+.facts-section{max-width:1040px;margin:46px auto 52px}
+.facts-heading{text-align:center;margin:0 auto 22px;max-width:680px}
+.facts-kicker{display:block;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.facts-heading h2{font-size:clamp(1.75rem,4vw,2.35rem);margin:7px 0 5px;color:var(--wine)}
+.facts-heading p{margin:0;color:var(--muted);font-size:.9rem}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:15px}
+.fact-card{display:flex;flex-direction:column;min-height:220px;padding:21px;background:#fffdfa;border:1px solid var(--line);border-radius:17px;box-shadow:0 7px 22px #3d251e0a}
+.fact-category{align-self:flex-start;padding:5px 9px;border-radius:99px;background:#f5eadc;color:#89502f;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.fact-card h3{font-size:1.12rem;line-height:1.3;margin:14px 0 8px;color:var(--wine)}
+.fact-card p{margin:0 0 16px;color:#6d5c51;font-size:.82rem;line-height:1.7}
+.fact-source{margin-top:auto;align-self:flex-start;color:var(--accent);font-size:.75rem;font-weight:800;text-decoration:none;border-bottom:1px solid #c85a3255;padding-bottom:2px}
+.fact-source:hover{color:var(--accent-hover);border-color:currentColor}
+.fact-note{margin:15px 0 0;text-align:center;color:#8b7565;font-size:.7rem}
+@media(max-width:480px){.facts-section{margin:36px auto 42px}.fact-card{min-height:0}}
+
 footer{padding:31px 0 36px;color:#f8e9dc;background:#34231e;text-align:center}
 footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:800px;margin:11px auto 0!important;color:#d8c2b3;font-size:.71rem}
 @media(min-width:700px){.hero{padding:75px 0 91px}.intro{padding:25px 28px}.cover-wrap{height:258px}.featured{padding:28px 32px}}
@@ -144,6 +161,42 @@ footer p{margin:0}.signature{font-size:.87rem;font-weight:700}.legal{max-width:8
     </div>
   </div>
   <p id="daily-feedback" class="daily-date" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+</section>
+
+
+<section class="facts-section" aria-labelledby="facts-title">
+  <div class="facts-heading">
+    <span class="facts-kicker">✦ Conhecimento que acolhe</span>
+    <h2 id="facts-title">Você sabia?</h2>
+    <p>Pequenas descobertas sobre livros, autores e a história do conhecimento.</p>
+  </div>
+  <div class="facts-grid">
+    <article class="fact-card">
+      <span class="fact-category">Machado de Assis</span>
+      <h3>Antes de ser romancista, Machado também foi tradutor.</h3>
+      <p>Seu primeiro livro publicado foi uma tradução, lançada em 1861. O primeiro romance, <em>Ressurreição</em>, só chegou em 1872.</p>
+      <a class="fact-source" href="https://www.academia.org.br/academicos/machado-de-assis/biografia" target="_blank" rel="noopener noreferrer">Fonte: Academia Brasileira de Letras ↗</a>
+    </article>
+    <article class="fact-card">
+      <span class="fact-category">Clássicos brasileiros</span>
+      <h3>Brás Cubas chegou aos leitores primeiro em capítulos.</h3>
+      <p><em>Memórias Póstumas de Brás Cubas</em> foi publicado em folhetins em 1880, antes de ganhar edição em livro em 1881.</p>
+      <a class="fact-source" href="https://www.academia.org.br/academicos/machado-de-assis/biografia" target="_blank" rel="noopener noreferrer">Fonte: Academia Brasileira de Letras ↗</a>
+    </article>
+    <article class="fact-card">
+      <span class="fact-category">Academia Brasileira</span>
+      <h3>Machado de Assis foi o primeiro presidente da ABL.</h3>
+      <p>Além de fundador da instituição, ele foi eleito presidente quando a Academia Brasileira de Letras foi instalada, em 1897.</p>
+      <a class="fact-source" href="https://machado.mec.gov.br/115-cronologia" target="_blank" rel="noopener noreferrer">Fonte: Ministério da Educação ↗</a>
+    </article>
+    <article class="fact-card">
+      <span class="fact-category">Bibliotecas</span>
+      <h3>A origem da Biblioteca Nacional no Brasil remonta a 1808.</h3>
+      <p>Seu acervo inicial veio com a corte de D. João VI. A coleção ajudou a formar uma das instituições culturais mais importantes do país.</p>
+      <a class="fact-source" href="https://www.gov.br/bn/pt-br/acesso-a-informacao-2/institucional/sobre-a-fbn/historico" target="_blank" rel="noopener noreferrer">Fonte: Fundação Biblioteca Nacional ↗</a>
+    </article>
+  </div>
+  <p class="fact-note">Curiosidades acompanhadas de fontes para você explorar o assunto com confiança.</p>
 </section>
 
 </main>
