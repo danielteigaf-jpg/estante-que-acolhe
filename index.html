@@ -88,6 +88,27 @@ main{padding-bottom:64px}
 .authors-invite h2{margin:0 0 5px;font:600 clamp(1.35rem,3vw,1.8rem)/1.2 var(--serif);color:var(--wine)}
 .authors-invite p{max-width:680px;margin:0;color:var(--muted);font-size:.86rem}
 @media(max-width:560px){.authors-invite{grid-template-columns:1fr;padding:20px}.authors-invite .featured-link{justify-self:start}}
+
+/* Minha estante: organização pessoal salva neste navegador. */
+.my-shelf{margin:38px 0 12px;padding:24px 25px;border:1px solid #e6d8ca;border-radius:19px;background:linear-gradient(125deg,#fffdfa,#f4eadf);box-shadow:0 9px 26px #3d251e0b}
+.shelf-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}
+.shelf-head h2{margin:0;color:var(--wine);font:600 clamp(1.55rem,3vw,2rem)/1.2 var(--serif)}
+.shelf-head p{margin:5px 0 0;color:var(--muted);font-size:.84rem}
+.shelf-count{color:var(--accent);font-size:.78rem;font-weight:800;white-space:nowrap}
+.shelf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.shelf-tab{border:1px solid #e2d4c6;border-radius:99px;background:#fffdfa;color:#705d51;padding:8px 13px;font:700 .75rem var(--sans);cursor:pointer}
+.shelf-tab.active{background:var(--wine);border-color:var(--wine);color:#fff8ef}
+.shelf-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:11px}
+.shelf-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #eadfd3;border-radius:13px;background:#fffdfa}
+.shelf-item strong{display:block;color:var(--wine);font:600 1rem/1.3 var(--serif)}
+.shelf-item small{display:block;margin-top:3px;color:var(--muted);font-size:.72rem}
+.shelf-item-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.shelf-item-actions select{max-width:125px;padding:7px 8px;border:1px solid #e2d4c6;border-radius:9px;background:#fffdfa;color:var(--ink);font:600 .68rem var(--sans)}
+.shelf-remove{width:31px;height:31px;border:1px solid #eadfd3;border-radius:9px;background:#fffdfa;color:#8a6252;font-size:1rem;cursor:pointer}
+.shelf-empty{padding:20px;border:1px dashed #ddcbb9;border-radius:13px;color:var(--muted);font-size:.82rem;text-align:center;background:#fffdfa}
+.shelf-select{width:100%;min-height:39px;margin-top:9px;padding:8px 10px;border:1px solid #e2d4c6;border-radius:10px;background:#fffdfa;color:var(--terracotta);font:700 .73rem var(--sans);cursor:pointer}
+.shelf-select:focus-visible,.shelf-tab:focus-visible,.shelf-item-actions button:focus-visible{outline:3px solid #c85a3266;outline-offset:2px}
+@media(max-width:560px){.my-shelf{padding:19px 16px}.shelf-head{align-items:flex-start;flex-direction:column}.shelf-item{align-items:flex-start;flex-direction:column}.shelf-item-actions{width:100%}.shelf-item-actions select{flex:1;max-width:none}}
 </style></head>
 <body>
 <header class="hero"><div class="wrap hero-inner"><span class="eyebrow">✦ Biblioteca digital comunitária</span><h1>Estante que Acolhe</h1><p class="subtitle">Um espaço de leitura, conhecimento e acolhimento.</p><p class="welcome">“Enquanto espera, permita-se viajar por uma história.”</p>
@@ -103,6 +124,22 @@ main{padding-bottom:64px}
   </div>
   <a class="featured-link" href="autores.html">Explorar autores <span aria-hidden="true">→</span></a>
 </section>
+
+<section class="my-shelf" aria-labelledby="my-shelf-title">
+  <div class="shelf-head">
+    <div><h2 id="my-shelf-title">♡ Minha estante</h2><p>Guarde livros e acompanhe suas leituras neste navegador.</p></div>
+    <span class="shelf-count" id="shelf-count">0 livros guardados</span>
+  </div>
+  <nav class="shelf-tabs" aria-label="Filtrar minha estante">
+    <button type="button" class="shelf-tab active" data-shelf-filter="Todos" aria-pressed="true">Todos</button>
+    <button type="button" class="shelf-tab" data-shelf-filter="Quero ler" aria-pressed="false">Quero ler</button>
+    <button type="button" class="shelf-tab" data-shelf-filter="Estou lendo" aria-pressed="false">Estou lendo</button>
+    <button type="button" class="shelf-tab" data-shelf-filter="Já li" aria-pressed="false">Já li</button>
+  </nav>
+  <div class="shelf-list" id="shelf-list" aria-live="polite"></div>
+  <p class="shelf-empty" id="shelf-empty">Sua estante ainda está vazia. Escolha um livro do acervo e adicione-o aqui.</p>
+</section>
+
 <section aria-labelledby="acervo-title"><div class="section-head"><div><h2 id="acervo-title">Encontre sua próxima leitura</h2><p>Clássicos para descobrir, revisitar e compartilhar.</p></div><div class="count" id="contador" aria-live="polite">0 obras disponíveis</div></div>
 <div class="search"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar por título ou autor..." aria-label="Buscar por título ou autor"></div>
 <nav class="filters" id="filtros" aria-label="Filtrar por categoria">
@@ -145,6 +182,62 @@ const acervo = [
 
 /* Mensagens originais da Estante que Acolhe. A seleção muda diariamente
    pela data local do visitante; sem API, cadastro ou serviço pago. */
+
+const CHAVE_MINHA_ESTANTE = "estanteQueAcolhe:minhaEstante:v1";
+const STATUS_ESTANTE = ["Quero ler","Estou lendo","Já li"];
+let minhaEstante = carregarMinhaEstante();
+let filtroMinhaEstante = "Todos";
+function carregarMinhaEstante(){
+  try{
+    const dados=JSON.parse(localStorage.getItem(CHAVE_MINHA_ESTANTE)||"{}");
+    return dados && typeof dados==="object" && !Array.isArray(dados) ? dados : {};
+  }catch(erro){return {};}
+}
+function salvarMinhaEstante(){
+  try{localStorage.setItem(CHAVE_MINHA_ESTANTE,JSON.stringify(minhaEstante));}
+  catch(erro){/* A página continua utilizável mesmo se o navegador bloquear o armazenamento. */}
+}
+function renderizarMinhaEstante(){
+  const lista=document.getElementById("shelf-list");
+  const vazio=document.getElementById("shelf-empty");
+  const contador=document.getElementById("shelf-count");
+  if(!lista||!vazio||!contador)return;
+  const livros=acervo.filter(function(livro){
+    return STATUS_ESTANTE.includes(minhaEstante[livro.titulo]) &&
+      (filtroMinhaEstante==="Todos" || minhaEstante[livro.titulo]===filtroMinhaEstante);
+  });
+  const total=Object.keys(minhaEstante).filter(function(titulo){return STATUS_ESTANTE.includes(minhaEstante[titulo]);}).length;
+  contador.textContent=total+(total===1?" livro guardado":" livros guardados");
+  lista.replaceChildren();
+  vazio.hidden=livros.length>0;
+  livros.forEach(function(livro){
+    const item=document.createElement("article");item.className="shelf-item";
+    const dados=document.createElement("div");
+    const titulo=document.createElement("strong");titulo.textContent=livro.titulo;
+    const autor=document.createElement("small");autor.textContent="por "+livro.autor;
+    dados.append(titulo,autor);
+    const acoes=document.createElement("div");acoes.className="shelf-item-actions";
+    const seletor=document.createElement("select");seletor.setAttribute("aria-label","Alterar status de "+livro.titulo);
+    STATUS_ESTANTE.forEach(function(status){const op=document.createElement("option");op.value=status;op.textContent=status;seletor.appendChild(op);});
+    seletor.value=minhaEstante[livro.titulo];
+    seletor.addEventListener("change",function(){minhaEstante[livro.titulo]=seletor.value;salvarMinhaEstante();renderizarMinhaEstante();});
+    const remover=document.createElement("button");remover.type="button";remover.className="shelf-remove";remover.textContent="×";remover.setAttribute("aria-label","Remover "+livro.titulo+" da minha estante");
+    remover.addEventListener("click",function(){delete minhaEstante[livro.titulo];salvarMinhaEstante();renderizarMinhaEstante();const busca=document.getElementById("busca");if(busca)renderizarCartoesAtualizados();});
+    acoes.append(seletor,remover);item.append(dados,acoes);lista.appendChild(item);
+  });
+}
+function iniciarMinhaEstante(){
+  document.querySelectorAll("[data-shelf-filter]").forEach(function(botao){
+    botao.addEventListener("click",function(){
+      filtroMinhaEstante=botao.getAttribute("data-shelf-filter")||"Todos";
+      document.querySelectorAll("[data-shelf-filter]").forEach(function(outro){
+        const ativo=outro===botao;outro.classList.toggle("active",ativo);outro.setAttribute("aria-pressed",String(ativo));
+      });
+      renderizarMinhaEstante();
+    });
+  });
+  renderizarMinhaEstante();
+}
 function normalizar(valor) {
   return String(valor || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
@@ -208,11 +301,32 @@ function criarCartao(livro) {
   baixar.setAttribute("download", "");
   baixar.textContent = "↓ Baixar PDF";
   acoes.append(ler, baixar);
-  info.append(tag, titulo, autor, sinopse, selo, acoes);
+
+  const estadoLeitura = document.createElement("select");
+  estadoLeitura.className = "shelf-select";
+  estadoLeitura.setAttribute("aria-label", "Adicionar " + livro.titulo + " à Minha Estante ou alterar o status");
+  [["","＋ Adicionar à Minha Estante"],["Quero ler","Quero ler"],["Estou lendo","Estou lendo"],["Já li","Já li"]].forEach(function(opcao){
+    const item=document.createElement("option");item.value=opcao[0];item.textContent=opcao[1];estadoLeitura.appendChild(item);
+  });
+  estadoLeitura.value = minhaEstante[livro.titulo] || "";
+  estadoLeitura.addEventListener("change",function(){
+    if(estadoLeitura.value) minhaEstante[livro.titulo]=estadoLeitura.value;
+    else delete minhaEstante[livro.titulo];
+    salvarMinhaEstante();
+    renderizarMinhaEstante();
+  });
+  info.append(tag, titulo, autor, sinopse, selo, acoes, estadoLeitura);
   card.append(capa, info);
   return card;
 }
 
+let ultimaListaExibida = [];
+function renderizarCartoesAtualizados(){
+  const grade=document.getElementById("acervo");
+  if(!grade)return;
+  grade.replaceChildren();
+  ultimaListaExibida.forEach(function(livro){grade.appendChild(criarCartao(livro));});
+}
 function iniciarAcervo() {
   const grade = document.getElementById("acervo");
   const busca = document.getElementById("busca");
@@ -229,6 +343,7 @@ function iniciarAcervo() {
       const combinaCategoria = categoriaAtiva === "Todos" || livro.categoria === categoriaAtiva;
       return combinaTexto && combinaCategoria;
     });
+    ultimaListaExibida = encontrados;
     grade.replaceChildren();
     encontrados.forEach(function (livro) { grade.appendChild(criarCartao(livro)); });
     contador.textContent = encontrados.length + (encontrados.length === 1 ? " obra disponível" : " obras disponíveis");
@@ -250,8 +365,9 @@ function iniciarAcervo() {
   renderizar();
 }
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", function () { iniciarAcervo(); });
+  document.addEventListener("DOMContentLoaded", function () { iniciarMinhaEstante(); iniciarAcervo(); });
 } else {
+  iniciarMinhaEstante();
   iniciarAcervo();
 }
 </script></body></html>
