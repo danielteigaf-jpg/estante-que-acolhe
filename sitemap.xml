@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://estantequeacolhe.com.br/</loc>
-  </url>
-  <url>
-    <loc>https://estantequeacolhe.com.br/autores.html</loc>
-  </url>
+  <url><loc>https://estantequeacolhe.com.br/</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/autores.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-dom-casmurro.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-o-guarani.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-o-cortico.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-a-metamorfose.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-avatar.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-iracema.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-macunaima.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-memorias-postumas-de-bras-cubas.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-senhora.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-missa-do-galo.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-dracula.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-os-lusiadas.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-eurico-o-presbitero.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-o-mulato.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-a-normalista.html</loc></url>
+  <url><loc>https://estantequeacolhe.com.br/livro-bom-crioulo.html</loc></url>
 </urlset>
