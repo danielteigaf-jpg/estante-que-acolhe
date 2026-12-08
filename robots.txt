@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://estantequeacolhe.com.br/sitemap.xml
