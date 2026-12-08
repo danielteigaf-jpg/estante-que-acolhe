@@ -346,11 +346,19 @@ function criarCartao(livro) {
   ler.href = livro.leitorURL || livro.pdf;
   if (!livro.leitorURL) { ler.target = "_blank"; ler.rel = "noopener"; }
   ler.textContent = livro.leitorURL ? "♡ Ler confortavelmente" : "↗ Ler Online";
+  const detalhes = document.createElement("a");
+  detalhes.className = "download";
+  const slugLeitura = (livro.leitorURL || "").split("livro=")[1];
+  if (slugLeitura) {
+    detalhes.href = "livro-" + slugLeitura + ".html";
+    detalhes.textContent = "Sobre a obra";
+  }
   const baixar = document.createElement("a");
   baixar.className = "download";
   baixar.href = livro.pdf;
   baixar.setAttribute("download", "");
   baixar.textContent = "↓ Baixar PDF";
+  if (slugLeitura) acoes.append(detalhes);
   acoes.append(ler, baixar);
 
   const estadoLeitura = document.createElement("select");
