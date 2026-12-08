@@ -60,7 +60,8 @@ footer{text-align:center;color:var(--muted);font:13px Arial,sans-serif;padding:2
  const canvas=document.getElementById("pdf-canvas"),ctx=canvas.getContext("2d");
  const pageInput=document.getElementById("page"),pageLabel=document.getElementById("page-label");
  const prev=document.getElementById("prev"),next=document.getElementById("next"),restart=document.getElementById("restart");
- const progress=document.getElementById("progress");\n const pagePrev=document.getElementById("page-prev"),pageNext=document.getElementById("page-next"),readingArea=document.getElementById("reading-area");
+ const progress=document.getElementById("progress");
+ const pagePrev=document.getElementById("page-prev"),pageNext=document.getElementById("page-next"),readingArea=document.getElementById("reading-area");
  const storageKey="estanteQueAcolhe:progresso:"+slug+":v1";
  let pdf=null,current=1,renderTask=null,renderVersion=0;
  function savedPage(){try{const n=parseInt(localStorage.getItem(storageKey),10);return Number.isFinite(n)&&n>0?n:1}catch(e){return 1}}
@@ -81,7 +82,14 @@ footer{text-align:center;color:var(--muted);font:13px Arial,sans-serif;padding:2
    renderTask=page.render({canvasContext:ctx,viewport});await renderTask.promise;
   }catch(e){if(e&&e.name!=="RenderingCancelledException"&&version===renderVersion){message.hidden=false;message.textContent="Não foi possível exibir esta página. Tente novamente."}}
  }
- prev.addEventListener("click",()=>showPage(current-1));next.addEventListener("click",()=>showPage(current+1));\n pagePrev.addEventListener("click",()=>showPage(current-1));pageNext.addEventListener("click",()=>showPage(current+1));\n // Navegação por gesto: deslize para os lados no celular ou use o trackpad.\n let touchStartX=0,touchStartY=0,lastWheel=0;\n readingArea.addEventListener("touchstart",e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});\n readingArea.addEventListener("touchend",e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)showPage(current+(dx<0?1:-1))},{passive:true});\n readingArea.addEventListener("wheel",e=>{const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey;if(!horizontal)return;e.preventDefault();const now=Date.now();if(now-lastWheel<450)return;lastWheel=now;showPage(current+((e.deltaX||e.deltaY)>0?1:-1))},{passive:false});\n document.addEventListener("keydown",e=>{if(e.target===pageInput)return;if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();showPage(current+1)}else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();showPage(current-1)}});
+ prev.addEventListener("click",()=>showPage(current-1));next.addEventListener("click",()=>showPage(current+1));
+ pagePrev.addEventListener("click",()=>showPage(current-1));pageNext.addEventListener("click",()=>showPage(current+1));
+ // Navegação por gesto: deslize para os lados no celular ou use o trackpad.
+ let touchStartX=0,touchStartY=0,lastWheel=0;
+ readingArea.addEventListener("touchstart",e=>{if(e.touches.length===1){touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY}},{passive:true});
+ readingArea.addEventListener("touchend",e=>{if(!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2)showPage(current+(dx<0?1:-1))},{passive:true});
+ readingArea.addEventListener("wheel",e=>{const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey;if(!horizontal)return;e.preventDefault();const now=Date.now();if(now-lastWheel<450)return;lastWheel=now;showPage(current+((e.deltaX||e.deltaY)>0?1:-1))},{passive:false});
+ document.addEventListener("keydown",e=>{if(e.target===pageInput)return;if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();showPage(current+1)}else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();showPage(current-1)}});
  pageInput.addEventListener("change",()=>showPage(pageInput.value));restart.addEventListener("click",()=>showPage(1));
  window.addEventListener("resize",()=>{if(pdf)showPage(current)});
  if(!window.pdfjsLib){message.textContent="Não foi possível carregar o leitor. Verifique sua conexão e atualize a página.";return}
