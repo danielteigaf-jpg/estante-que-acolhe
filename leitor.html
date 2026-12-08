@@ -86,6 +86,6 @@ footer{text-align:center;color:var(--muted);font:13px Arial,sans-serif;padding:2
  window.addEventListener("resize",()=>{if(pdf)showPage(current)});
  if(!window.pdfjsLib){message.textContent="Não foi possível carregar o leitor. Verifique sua conexão e atualize a página.";return}
  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
- pdfjsLib.getDocument(book.pdf).promise.then(doc=>{pdf=doc;showPage(Math.min(savedPage(),pdf.numPages))}).catch(()=>{message.textContent="Não foi possível abrir este PDF. Confira sua conexão e tente novamente."});
+ (async()=>{try{message.textContent="Carregando o arquivo do livro…";const response=await fetch(book.pdf,{cache:"no-store"});if(!response.ok)throw new Error("PDF não encontrado (HTTP "+response.status+")");const buffer=await response.arrayBuffer();if(!buffer.byteLength)throw new Error("Arquivo PDF vazio");message.textContent="Preparando as páginas…";const doc=await pdfjsLib.getDocument({data:new Uint8Array(buffer)}).promise;pdf=doc;showPage(Math.min(savedPage(),pdf.numPages))}catch(error){console.error("Falha ao abrir o livro:",error);message.hidden=false;canvas.hidden=true;message.textContent="Não foi possível carregar o livro. Atualize a página (Ctrl + F5). Se continuar, confira sua conexão e avise a equipe da Estante."}})();
 })();
 </script></body></html>
