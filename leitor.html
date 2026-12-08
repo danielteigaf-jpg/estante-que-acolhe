@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f1e8"><title>Leitura · Estante que Acolhe</title>
+<style>
+:root{--ink:#302b27;--muted:#756b61;--paper:#f6f1e8;--card:#fffdf9;--accent:#765044;--line:#e5dbce}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+header{padding:20px max(18px,calc((100% - 1000px)/2));border-bottom:1px solid var(--line);background:#fffaf2}
+a{color:var(--accent)}.brand{font:13px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+main{max-width:1000px;margin:28px auto;padding:0 18px}.intro{text-align:center;margin:0 auto 22px}.intro h1{font-size:clamp(27px,5vw,40px);font-weight:normal;margin:10px 0 5px}.intro p{color:var(--muted);margin:0}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:16px;font:14px Arial,sans-serif}
+button,input{font:inherit}button{border:1px solid var(--line);background:#fffaf2;color:var(--ink);border-radius:9px;padding:9px 13px;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}input[type=number]{width:65px;padding:8px;border:1px solid var(--line);border-radius:8px;text-align:center}
+#page-label{font-size:13px;color:var(--muted)}.progress{height:5px;background:#e9dfd3;border-radius:9px;overflow:hidden;margin:0 0 18px}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.paper{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #4a342010;padding:clamp(8px,2vw,22px);min-height:300px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
+canvas{display:block;max-width:100%;height:auto}.message{text-align:center;color:var(--muted);padding:24px;font:14px Arial,sans-serif}
+footer{text-align:center;color:var(--muted);font:13px Arial,sans-serif;padding:20px}
+@media(max-width:600px){main{margin:18px auto}.toolbar{gap:7px}.paper{padding:5px}}
+</style></head>
+<body>
+<header><a class="brand" href="index.html">← Estante que Acolhe</a></header>
+<main>
+<section class="intro"><h1 id="book-title">Sua leitura</h1><p id="book-author">Leia no seu ritmo. Seu progresso fica salvo neste navegador.</p></section>
+<div class="toolbar" aria-label="Controles de leitura">
+<button id="prev" type="button" disabled>← Anterior</button><label for="page">Página</label><input id="page" type="number" min="1" value="1" disabled><span id="page-label">carregando…</span>
+<button id="next" type="button" disabled>Próxima →</button><button id="restart" type="button" disabled>Começar do início</button>
+</div>
+<div class="progress" aria-label="Progresso de leitura"><span id="progress"></span></div>
+<div class="paper"><div id="message" class="message">Preparando seu livro…</div><canvas id="pdf-canvas" hidden></canvas></div>
+</main>
+<footer>Seu progresso é salvo automaticamente apenas neste navegador e dispositivo.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+ const books={
+  "dom-casmurro":{title:"Dom Casmurro",author:"Machado de Assis",pdf:"pdfs/dom-casmurro.pdf"},
+  "o-guarani":{title:"O Guarani",author:"José de Alencar",pdf:"pdfs/o-guarani.pdf"},
+  "o-cortico":{title:"O Cortiço",author:"Aluísio Azevedo",pdf:"pdfs/cortico.pdf"},
+  "a-metamorfose":{title:"A Metamorfose",author:"Franz Kafka",pdf:"pdfs/a-metamorfose.pdf"},
+  "avatar":{title:"Avatar",author:"Théophile Gautier",pdf:"pdfs/avatar.pdf"},
+  "iracema":{title:"Iracema",author:"José de Alencar",pdf:"pdfs/iracema.pdf"},
+  "macunaima":{title:"Macunaíma",author:"Mário de Andrade",pdf:"pdfs/macunaima.pdf"},
+  "memorias-postumas-de-bras-cubas":{title:"Memórias Póstumas de Brás Cubas",author:"Machado de Assis",pdf:"pdfs/memorias-postumas-bras-cubas.pdf"},
+  "senhora":{title:"Senhora",author:"José de Alencar",pdf:"pdfs/senhora.pdf"},
+  "missa-do-galo":{title:"Missa do Galo",author:"Machado de Assis",pdf:"pdfs/missadogalo.pdf"},
+  "dracula":{title:"Drácula",author:"Bram Stoker",pdf:"pdfs/dracula.pdf"},
+  "os-lusiadas":{title:"Os Lusíadas",author:"Luís de Camões",pdf:"pdfs/luisadas.pdf"},
+  "eurico-o-presbitero":{title:"Eurico, o Presbítero",author:"Alexandre Herculano",pdf:"pdfs/eurico.pdf"},
+  "o-mulato":{title:"O Mulato",author:"Aluísio Azevedo",pdf:"pdfs/omulato.pdf"},
+  "a-normalista":{title:"A Normalista",author:"Adolfo Caminha",pdf:"pdfs/normalista.pdf"},
+  "bom-crioulo":{title:"Bom-Crioulo",author:"Adolfo Caminha",pdf:"pdfs/bomcrioulo.pdf"},
+  "quando-tudo-mata":{title:"Quando Tudo Mata",author:"Daniel Ferreira",pdf:"pdfs/quando-tudo-mata.pdf"}
+ };
+ const params=new URLSearchParams(location.search),slug=params.get("livro"),book=books[slug];
+ const message=document.getElementById("message");
+ if(!book){message.textContent="Não encontramos esse livro. Volte ao catálogo e escolha uma obra.";return}
+ document.title=book.title+" · Estante que Acolhe";
+ document.getElementById("book-title").textContent=book.title;
+ document.getElementById("book-author").textContent=book.author+" · Leia no seu ritmo. Seu progresso fica salvo neste navegador.";
+ const canvas=document.getElementById("pdf-canvas"),ctx=canvas.getContext("2d");
+ const pageInput=document.getElementById("page"),pageLabel=document.getElementById("page-label");
+ const prev=document.getElementById("prev"),next=document.getElementById("next"),restart=document.getElementById("restart");
+ const progress=document.getElementById("progress");
+ const storageKey="estanteQueAcolhe:progresso:"+slug+":v1";
+ let pdf=null,current=1,renderTask=null,renderVersion=0;
+ function savedPage(){try{const n=parseInt(localStorage.getItem(storageKey),10);return Number.isFinite(n)&&n>0?n:1}catch(e){return 1}}
+ function save(){try{localStorage.setItem(storageKey,String(current))}catch(e){}}
+ function controls(){pageInput.value=current;pageInput.max=pdf.numPages;pageLabel.textContent="de "+pdf.numPages;prev.disabled=current<=1;next.disabled=current>=pdf.numPages;pageInput.disabled=false;restart.disabled=false;progress.style.width=(current/pdf.numPages*100)+"%"}
+ async function showPage(n){
+  if(!pdf)return;
+  n=Math.max(1,Math.min(pdf.numPages,Math.floor(Number(n)||1)));current=n;controls();save();
+  const version=++renderVersion;
+  try{
+   if(renderTask){try{renderTask.cancel()}catch(e){}}
+   const page=await pdf.getPage(current);if(version!==renderVersion)return;
+   const base=page.getViewport({scale:1}),available=Math.max(260,document.querySelector(".paper").clientWidth-30);
+   const viewport=page.getViewport({scale:Math.min(1.8,available/base.width)}),ratio=window.devicePixelRatio||1;
+   canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);
+   canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
+   ctx.setTransform(ratio,0,0,ratio,0,0);canvas.hidden=false;message.hidden=true;
+   renderTask=page.render({canvasContext:ctx,viewport});await renderTask.promise;
+  }catch(e){if(e&&e.name!=="RenderingCancelledException"&&version===renderVersion){message.hidden=false;message.textContent="Não foi possível exibir esta página. Tente novamente."}}
+ }
+ prev.addEventListener("click",()=>showPage(current-1));next.addEventListener("click",()=>showPage(current+1));
+ pageInput.addEventListener("change",()=>showPage(pageInput.value));restart.addEventListener("click",()=>showPage(1));
+ window.addEventListener("resize",()=>{if(pdf)showPage(current)});
+ if(!window.pdfjsLib){message.textContent="Não foi possível carregar o leitor. Verifique sua conexão e atualize a página.";return}
+ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+ pdfjsLib.getDocument(book.pdf).promise.then(doc=>{pdf=doc;showPage(Math.min(savedPage(),pdf.numPages))}).catch(()=>{message.textContent="Não foi possível abrir este PDF. Confira sua conexão e tente novamente."});
+})();
+</script></body></html>
