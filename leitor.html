@@ -54,6 +54,17 @@ footer{text-align:center;color:var(--muted);font:13px Arial,sans-serif;padding:2
  const params=new URLSearchParams(location.search),slug=params.get("livro"),book=books[slug];
  const message=document.getElementById("message");
  if(!book){message.textContent="Não encontramos esse livro. Volte ao catálogo e escolha uma obra.";return}
+ // Ao abrir um livro, ele entra automaticamente na Minha Estante.
+ // A escolha "Já li" é preservada caso a pessoa esteja relendo a obra.
+ try{
+  const shelfKey="estanteQueAcolhe:minhaEstante:v1";
+  const shelf=JSON.parse(localStorage.getItem(shelfKey)||"{}");
+  if(!shelf || typeof shelf!=="object" || Array.isArray(shelf)) throw new Error("Estante inválida");
+  if(shelf[book.title]!=="Já li"){
+   shelf[book.title]="Estou lendo";
+   localStorage.setItem(shelfKey,JSON.stringify(shelf));
+  }
+ }catch(e){console.warn("Não foi possível atualizar Minha Estante neste navegador.",e)}
  document.title=book.title+" · Estante que Acolhe";
  document.getElementById("book-title").textContent=book.title;
  document.getElementById("book-author").textContent=book.author+" · Leia no seu ritmo. Seu progresso fica salvo neste navegador.";
